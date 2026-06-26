@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ModuLearn 360 — Clases personalizadas de diseño web con IA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; color: #1a1a2e; line-height: 1.6; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white; padding: 80px 0 60px; text-align: center;
+        }
+        .hero h1 { font-size: 3rem; font-weight: 800; margin-bottom: 16px; letter-spacing: -1px; }
+        .hero h1 span { background: linear-gradient(90deg, #e94560, #0f3460); padding: 0 8px; }
+        .hero .subtitle { font-size: 1.25rem; color: #a8b2d1; margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .hero .badge {
+            display: inline-block; background: rgba(233,69,96,0.2); color: #e94560;
+            border: 1px solid rgba(233,69,96,0.3); padding: 6px 16px; border-radius: 20px;
+            font-size: 0.85rem; font-weight: 600; margin-bottom: 20px;
+        }
+        .btn {
+            display: inline-block; padding: 14px 36px; border-radius: 8px;
+            font-weight: 600; font-size: 1rem; text-decoration: none; transition: all 0.3s;
+        }
+        .btn-primary { background: #e94560; color: white; }
+        .btn-primary:hover { background: #d63851; transform: translateY(-2px); }
+        .btn-outline { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.3); margin-left: 12px; }
+        .btn-outline:hover { border-color: #e94560; color: #e94560; }
+        .hero-buttons { margin-top: 8px; }
+
+        /* Cupones */
+        .cupones {
+            background: #f8f9fc; padding: 60px 0; text-align: center;
+        }
+        .cupones h2 { font-size: 2rem; margin-bottom: 40px; }
+        .cupones-grid { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .cupon-card {
+            background: white; border-radius: 12px; padding: 28px; width: 220px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06); transition: transform 0.3s;
+        }
+        .cupon-card:hover { transform: translateY(-4px); }
+        .cupon-card .numero { font-size: 2.5rem; font-weight: 800; color: #e94560; }
+        .cupon-card .descuento { font-size: 1.5rem; font-weight: 700; margin: 8px 0; }
+        .cupon-card .precio { color: #64748b; font-size: 0.9rem; }
+        .cupon-card .precio-final { font-size: 1.1rem; font-weight: 700; color: #1a1a2e; margin-top: 8px; }
+
+        /* Como funciona */
+        .como-funciona { padding: 60px 0; }
+        .como-funciona h2 { text-align: center; font-size: 2rem; margin-bottom: 40px; }
+        .pasos { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .paso {
+            background: #f8f9fc; border-radius: 12px; padding: 24px; width: 200px; text-align: center;
+        }
+        .paso .icono { font-size: 2rem; margin-bottom: 8px; }
+        .paso h3 { font-size: 1rem; margin-bottom: 8px; }
+        .paso p { font-size: 0.85rem; color: #64748b; }
+        .paso .step { display: inline-block; background: #e94560; color: white; width: 28px; height: 28px; line-height: 28px; border-radius: 50%; font-size: 0.8rem; font-weight: 700; margin-bottom: 8px; }
+
+        /* Propuesta */
+        .propuesta { padding: 60px 0; background: #1a1a2e; color: white; }
+        .propuesta h2 { text-align: center; font-size: 2rem; margin-bottom: 40px; }
+        .dif-grid { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .dif-item { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 24px; width: 240px; text-align: center; }
+        .dif-item .icono { font-size: 2rem; margin-bottom: 8px; }
+        .dif-item h3 { font-size: 1rem; margin-bottom: 8px; }
+        .dif-item p { font-size: 0.85rem; color: #a8b2d1; }
+
+        /* Sobre mi */
+        .sobre-mi { padding: 60px 0; }
+        .sobre-mi h2 { text-align: center; font-size: 2rem; margin-bottom: 40px; }
+        .perfil { display: flex; gap: 40px; align-items: center; max-width: 700px; margin: 0 auto; }
+        .perfil-foto { width: 140px; height: 140px; border-radius: 50%; background: linear-gradient(135deg, #e94560, #0f3460); display: flex; align-items: center; justify-content: center; font-size: 3rem; color: white; flex-shrink: 0; }
+        .perfil-info h3 { font-size: 1.3rem; }
+        .perfil-info .tag { display: inline-block; background: #f8f9fc; padding: 4px 12px; border-radius: 12px; font-size: 0.8rem; color: #64748b; margin: 4px 4px 0 0; }
+
+        /* CTA Final */
+        .cta-final {
+            background: linear-gradient(135deg, #e94560, #d63851); color: white;
+            text-align: center; padding: 80px 0;
+        }
+        .cta-final h2 { font-size: 2.2rem; margin-bottom: 12px; }
+        .cta-final p { font-size: 1.1rem; margin-bottom: 24px; opacity: 0.9; }
+        .cta-final .btn { background: white; color: #1a1a2e; }
+        .cta-final .btn:hover { background: #f0f0f0; }
+
+        /* Footer */
+        footer { padding: 24px 0; text-align: center; color: #64748b; font-size: 0.85rem; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .perfil { flex-direction: column; text-align: center; }
+            .btn-outline { margin-left: 0; margin-top: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="badge">Lanzamiento — Cupos limitados</div>
+            <h1>Tu web con IA,<br>a tu medida y acompañado</h1>
+            <p class="subtitle">Clases personalizadas de diseño web con inteligencia artificial. En vivo, sin código, con un profesor que se adapta a vos.</p>
+            <div class="hero-buttons">
+                <a href="https://wa.me/5491130066284?text=Hola%20Matias%21%20Quiero%20saber%20mas%20sobre%20ModuLearn%20360" class="btn btn-primary" target="_blank">Quiero mi asesoría gratis</a>
+                <a href="#como-funciona" class="btn btn-outline">Cómo funciona</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cupones de lanzamiento -->
+    <section class="cupones">
+        <div class="container">
+            <h2>🎉 Lanzamiento — Cupos con descuento</h2>
+            <div class="cupones-grid">
+                <div class="cupon-card">
+                    <div class="numero">#1</div>
+                    <div class="descuento">60% OFF</div>
+                    <div class="precio">Precio normal: $300k</div>
+                    <div class="precio-final">$120.000 ARS</div>
+                </div>
+                <div class="cupon-card">
+                    <div class="numero">#2</div>
+                    <div class="descuento">40% OFF</div>
+                    <div class="precio">Precio normal: $300k</div>
+                    <div class="precio-final">$180.000 ARS</div>
+                </div>
+                <div class="cupon-card">
+                    <div class="numero">#3</div>
+                    <div class="descuento">20% OFF</div>
+                    <div class="precio">Precio normal: $300k</div>
+                    <div class="precio-final">$240.000 ARS</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Como funciona -->
+    <section class="como-funciona" id="como-funciona">
+        <div class="container">
+            <h2>Así funciona</h2>
+            <div class="pasos">
+                <div class="paso">
+                    <div class="step">1</div>
+                    <div class="icono">💬</div>
+                    <h3>Contactame</h3>
+                    <p>Por WhatsApp o mail, sin compromiso</p>
+                </div>
+                <div class="paso">
+                    <div class="step">2</div>
+                    <div class="icono">🎯</div>
+                    <h3>Asesoría gratis</h3>
+                    <p>30 min, conocemos tu proyecto y armamos la currícula</p>
+                </div>
+                <div class="paso">
+                    <div class="step">3</div>
+                    <div class="icono">📋</div>
+                    <h3>Presupuesto</h3>
+                    <p>Te envio los temas, duración y costo a medida</p>
+                </div>
+                <div class="paso">
+                    <div class="step">4</div>
+                    <div class="icono">🚀</div>
+                    <h3>Tu web lista</h3>
+                    <p>Clases en vivo hasta que tu web esté funcionando</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Propuesta de valor -->
+    <section class="propuesta">
+        <div class="container">
+            <h2>¿Por qué ModuLearn 360?</h2>
+            <div class="dif-grid">
+                <div class="dif-item">
+                    <div class="icono">🧩</div>
+                    <h3>Totalmente personalizado</h3>
+                    <p>Armamos el curso juntos según lo que ya sabés y lo que necesitás</p>
+                </div>
+                <div class="dif-item">
+                    <div class="icono">👨‍🏫</div>
+                    <h3>Clases en vivo</h3>
+                    <p>Zoom o Meet, con un profe que te acompaña a tu ritmo</p>
+                </div>
+                <div class="dif-item">
+                    <div class="icono">❤️</div>
+                    <h3>Sin vergüenza</h3>
+                    <p>Preguntá lo que quieras, no hay cursos grabados ni clases masivas</p>
+                </div>
+                <div class="dif-item">
+                    <div class="icono">💰</div>
+                    <h3>Pagás por lo que usás</h3>
+                    <p>Sin relleno. Si ya sabés algo, lo saltamos y pagás menos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre mi -->
+    <section class="sobre-mi">
+        <div class="container">
+            <h2>Quien da las clases</h2>
+            <div class="perfil">
+                <div class="perfil-foto">MM</div>
+                <div class="perfil-info">
+                    <h3>Matías Macri</h3>
+                    <p style="color:#64748b; margin-bottom:12px;">Project Manager & Desarrollador Web — 12+ años</p>
+                    <div>
+                        <span class="tag">🎓 Bachelor Multimedia</span>
+                        <span class="tag">💻 HTML/CSS/PHP/WordPress</span>
+                        <span class="tag">🤖 ChatGPT / Gemini</span>
+                        <span class="tag">🌎 EN / ES / PT</span>
+                        <span class="tag">📚 Docente desde los 16</span>
+                    </div>
+                    <p style="margin-top:12px; font-size:0.9rem; color:#64748b;">
+                        "Enseñar es lo más hermoso que hay. Compartir el saber y no ser egoísta con eso es fundamental."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="cta-final">
+        <div class="container">
+            <h2>¿Listo para tener tu web?</h2>
+            <p>Agendá tu asesoría gratuita de 30 min. Sin compromiso, solo para conocernos.</p>
+            <a href="https://wa.me/5491130066284?text=Hola%20Matias%21%20Quiero%20agendar%20mi%20asesoria%20gratuita%20de%20ModuLearn%20360" class="btn" target="_blank">Escribime por WhatsApp</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>ModuLearn 360 — Macri.fernandez@gmail.com — Buenos Aires, Argentina</p>
+        </div>
+    </footer>
+
+</body>
+</html>
