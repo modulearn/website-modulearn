@@ -510,11 +510,40 @@
   .reveal-group > .reveal:nth-child(5) { transition-delay: 0.4s; }
 
   /* RESPONSIVE */
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer;
+    padding: 4px; z-index: 1001;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--text); transition: all 0.3s;
+    border-radius: 1px;
+  }
+  .nav-open .hamburger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-open .hamburger span:nth-child(2) { opacity: 0; }
+  .nav-open .hamburger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .nav-open .nav-links {
+    position: fixed; inset: 0; z-index: 1000;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 28px; background: var(--bg);
+  }
+  .nav-open .nav-links a { display: block; font-size: 1.2rem; }
+  .nav-open .nav-links::before {
+    content: ''; position: fixed; inset: 0; z-index: -1;
+    background: rgba(0,0,0,0.3);
+  }
   @media (max-width: 768px) {
     nav { padding: 14px 20px; }
+    .hamburger { display: flex; }
     .nav-links a { display: none; }
-    .nav-links .nav-cta { display: inline-block; }
-    .hero { padding: 120px 24px 60px; }
+    .hero { padding: 90px 20px 30px; min-height: 0; }
+    .hero-tagline { font-size: clamp(1.3rem, 5vw, 1.8rem); margin-bottom: 8px; }
+    .hero-title { font-size: clamp(1.6rem, 7vw, 2.2rem); margin-bottom: 16px; }
+    .hero-subtitle { font-size: 0.85rem; margin-bottom: 20px; }
+    .hero-pills { gap: 4px; margin-bottom: 20px; }
+    .hero-pill { padding: 4px 10px; font-size: 0.6rem; }
+    .hero-cta { padding: 14px 32px; font-size: 0.8rem; }
     .filosofia-grid { grid-template-columns: 1fr; }
     .about-grid { grid-template-columns: 1fr; gap: 32px; }
     .about-photo { margin: 0 auto; }
@@ -526,6 +555,15 @@
     .curso-tabs { flex-wrap: wrap; }
     section { padding: 72px 0; }
     footer { flex-direction: column; text-align: center; }
+  }
+  @media (max-width: 480px) {
+    .hero { padding: 80px 16px 20px; }
+    .hero-tagline { font-size: clamp(1.1rem, 5vw, 1.4rem); }
+    .hero-title { font-size: clamp(1.3rem, 7vw, 1.8rem); }
+    .hero-pill { padding: 3px 8px; font-size: 0.55rem; }
+    .hero-cta { padding: 12px 24px; font-size: 0.75rem; width: 100%; }
+    .metodo-grid { grid-template-columns: 1fr; }
+    .cupones-grid { grid-template-columns: 1fr; }
   }
 
   /* CONTACTO */
@@ -576,6 +614,9 @@
     <a href="#cupones">Cupones</a>
     <a href="#contacto">Contacto</a>
   </div>
+  <button class="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
 <!-- HERO -->
@@ -986,7 +1027,15 @@
     a.addEventListener('click', () => {
       navLinks.forEach(l => l.classList.remove('active'));
       a.classList.add('active');
+      document.querySelector('nav').classList.remove('nav-open');
+      document.body.style.overflow = '';
     });
+  });
+
+  // Hamburger toggle
+  document.querySelector('.hamburger')?.addEventListener('click', () => {
+    document.querySelector('nav').classList.toggle('nav-open');
+    document.body.style.overflow = document.body.style.overflow === 'hidden' ? '' : 'hidden';
   });
 
 </script>
