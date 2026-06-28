@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curso de AI Generativa — Ragaco</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0e8;
+    --gold: #c9a84c;
+    --gold-light: #e8c96b;
+    --orange: #e05c2a;
+    --gray: #2a2a2a;
+    --gray-mid: #444;
+    --gray-light: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.6rem;
+    letter-spacing: 4px;
+    color: var(--gold);
+  }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 10px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-light); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 60%, rgba(201,168,76,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 80% 20%, rgba(224,92,42,0.08) 0%, transparent 60%);
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(5rem, 14vw, 11rem);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-title span {
+    display: block;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--orange) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    color: var(--gray-light);
+    margin-top: 24px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-pills {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 56px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .pill {
+    border: 1px solid rgba(201,168,76,0.35);
+    padding: 8px 20px;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+
+  .hero-cta {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--black);
+    padding: 18px 48px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+  .hero-cta:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    opacity: 0.3;
+    margin: 0;
+  }
+
+  /* SECTION BASE */
+  section {
+    padding: 100px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    line-height: 1;
+    margin-bottom: 48px;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .about-body {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: #bbb;
+  }
+
+  .about-body p + p { margin-top: 20px; }
+
+  .credentials {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .credential-item {
+    border-left: 2px solid var(--gold);
+    padding-left: 20px;
+  }
+
+  .credential-item strong {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .credential-item span {
+    font-size: 0.82rem;
+    color: var(--gray-light);
+    line-height: 1.5;
+  }
+
+  .brands-row {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--gray);
+  }
+
+  .brands-label {
+    font-size: 0.68rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray-light);
+    margin-bottom: 12px;
+  }
+
+  .brands-list {
+    font-size: 0.82rem;
+    color: var(--gray-light);
+    line-height: 1.8;
+  }
+
+  /* CURRICULUM */
+  .curriculum-section {
+    background: var(--gray);
+    padding: 100px 0;
+  }
+
+  .curriculum-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  .classes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-top: 48px;
+  }
+
+  .class-card {
+    background: var(--black);
+    padding: 40px;
+    position: relative;
+    transition: background 0.2s;
+  }
+
+  .class-card:hover { background: #111; }
+
+  .class-number {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 4rem;
+    line-height: 1;
+    color: rgba(201,168,76,0.15);
+    position: absolute;
+    top: 24px;
+    right: 32px;
+  }
+
+  .class-badge {
+    display: inline-block;
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--gold);
+    padding: 4px 12px;
+    margin-bottom: 16px;
+  }
+
+  .class-badge.extra {
+    background: var(--orange);
+  }
+
+  .class-card h3 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+  }
+
+  .class-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .class-card ul li {
+    font-size: 0.88rem;
+    color: #aaa;
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .class-card ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.75rem;
+  }
+
+  .extra-card {
+    grid-column: 1 / -1;
+    background: #0f0f0f;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .extra-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 16px;
+  }
+
+  .extra-item h4 {
+    font-size: 0.82rem;
+    color: var(--gold);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+
+  .extra-item p {
+    font-size: 0.82rem;
+    color: #888;
+    line-height: 1.5;
+  }
+
+  /* FORMAT */
+  .format-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 48px;
+  }
+
+  .format-card {
+    border: 1px solid var(--gray);
+    padding: 36px 28px;
+    transition: border-color 0.2s;
+  }
+
+  .format-card:hover { border-color: var(--gold); }
+
+  .format-icon {
+    font-size: 2rem;
+    margin-bottom: 16px;
+  }
+
+  .format-card h3 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+  }
+
+  .format-card p {
+    font-size: 0.88rem;
+    color: #888;
+    line-height: 1.7;
+  }
+
+  /* BENEFITS */
+  .benefits-section {
+    background: #0d0d0d;
+    padding: 100px 0;
+  }
+
+  .benefits-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 48px;
+  }
+
+  .benefit-item {
+    background: var(--black);
+    padding: 36px 40px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  .benefit-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2.5rem;
+    color: rgba(201,168,76,0.25);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 40px;
+  }
+
+  .benefit-content h4 {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: var(--white);
+  }
+
+  .benefit-content p {
+    font-size: 0.84rem;
+    color: #777;
+    line-height: 1.65;
+  }
+
+  /* RESPONSIBILITIES */
+  .resp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .resp-item {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    padding: 20px 28px;
+    border: 1px solid var(--gray);
+    font-size: 0.9rem;
+    color: #aaa;
+    line-height: 1.6;
+  }
+
+  .resp-item::before {
+    content: '✓';
+    color: var(--gold);
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  /* PRICING */
+  .pricing-section {
+    background: var(--gray);
+    padding: 100px 0;
+  }
+
+  .pricing-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 48px;
+    text-align: center;
+  }
+
+  .pricing-card {
+    max-width: 600px;
+    margin: 48px auto 0;
+    background: var(--black);
+    padding: 64px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pricing-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--gold), var(--orange));
+  }
+
+  .price-was {
+    font-size: 1rem;
+    color: var(--gray-light);
+    text-decoration: line-through;
+    margin-bottom: 8px;
+  }
+
+  .price-badge {
+    display: inline-block;
+    background: var(--orange);
+    color: white;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    margin-bottom: 20px;
+  }
+
+  .price-main {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 6rem;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+
+  .price-desc {
+    font-size: 0.85rem;
+    color: var(--gray-light);
+    margin-bottom: 40px;
+  }
+
+  .payment-methods {
+    text-align: left;
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid var(--gray);
+  }
+
+  .payment-methods h4 {
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .payment-methods ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .payment-methods li {
+    font-size: 0.85rem;
+    color: #888;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .payment-methods li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.75rem;
+  }
+
+  /* QUOTE */
+  .quote-section {
+    padding: 120px 48px;
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .quote-text {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: clamp(1.4rem, 3vw, 2.1rem);
+    line-height: 1.5;
+    color: #ccc;
+    margin-bottom: 24px;
+  }
+
+  .quote-text em {
+    color: var(--gold);
+    font-style: normal;
+  }
+
+  .quote-author {
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gray-light);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 32px 48px;
+    border-top: 1px solid var(--gray);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--black);
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.2rem;
+    letter-spacing: 4px;
+    color: var(--gold);
+  }
+
+  .footer-text {
+    font-size: 0.75rem;
+    color: var(--gray-light);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    section { padding: 72px 24px; }
+    .hero { padding: 100px 24px 60px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .classes-grid { grid-template-columns: 1fr; }
+    .format-grid { grid-template-columns: 1fr; }
+    .benefits-grid { grid-template-columns: 1fr; }
+    .extra-grid { grid-template-columns: 1fr; }
+    .curriculum-inner, .benefits-inner, .pricing-inner { padding: 0 24px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">RAGACO</div>
+
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Programa 2026</p>
+  <h1 class="hero-title">
+    Curso de<br><span>AI Generativa</span>
+  </h1>
+  <p class="hero-sub">De cero al dominio completo de las herramientas creativas con IA</p>
+  <div class="hero-pills">
+    <span class="pill">4 Clases en Vivo</span>
+    <span class="pill">LLMs · Imagen · Video</span>
+    <span class="pill">Nodos y Automatización</span>
+    <span class="pill">Certificado</span>
+  </div>
+  <a href="#curriculum" class="hero-cta">Ver el programa completo</a>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT RAGACO -->
+<section id="about">
+  <p class="section-label reveal">El instructor</p>
+  <h2 class="section-title reveal">Quién es<br>Ragaco?</h2>
+  <div class="about-grid">
+    <div class="about-body reveal">
+      <p>Licenciado en Publicidad, Director de Arte y referente de AI Generativa en LATAM. Con más de cinco años en la industria creativa global, pasó de Creativo Senior a AI Ambassador en Monks, y actualmente es <strong>Lead Creative & AI Facilitator en Superside</strong>.</p>
+      <p>Su programa —ya en su cuarta edición— no es un curso de herramientas: es una transformación creativa que combina técnica, visión y práctica real desde el primer día.</p>
+      <div class="brands-row">
+        <p class="brands-label">Marcas con las que trabajó</p>
+        <p class="brands-list">Meta · Amazon · Google · Mugler · Adidas · HP · Microsoft · Gucci · Macy's · Twitch</p>
+      </div>
+    </div>
+    <div class="credentials reveal">
+      <div class="credential-item">
+        <strong>Creative Partner Oficial</strong>
+        <span>Luma AI · Runway · Higgsfield</span>
+      </div>
+      <div class="credential-item">
+        <strong>Ganador de premios internacionales</strong>
+        <span>Reconocimientos en publicidad creativa a nivel global</span>
+      </div>
+      <div class="credential-item">
+        <strong>Lead Creative & AI Facilitator</strong>
+        <span>Superside — multinacional de creative-as-a-service</span>
+      </div>
+      <div class="credential-item">
+        <strong>Más de 4 ediciones del curso</strong>
+        <span>Con cientos de alumnos formados en LATAM</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CURRICULUM -->
+<div class="curriculum-section" id="curriculum">
+  <div class="curriculum-inner">
+    <p class="section-label reveal">Lo que vas a aprender</p>
+    <h2 class="section-title reveal">El Programa</h2>
+
+    <div class="classes-grid">
+
+      <div class="class-card reveal">
+        <div class="class-number">01</div>
+        <span class="class-badge">Clase 1</span>
+        <h3>LLMs y Prompteo</h3>
+        <ul>
+          <li>Qué son los LLMs</li>
+          <li>Historia de la AI</li>
+          <li>Técnicas de prompteo</li>
+          <li>Brainstorming con AI</li>
+          <li>Técnicas avanzadas de prompteo</li>
+        </ul>
+      </div>
+
+      <div class="class-card reveal">
+        <div class="class-number">02</div>
+        <span class="class-badge">Clase 2</span>
+        <h3>AI para Imágenes</h3>
+        <ul>
+          <li>Modelos de AI para imágenes</li>
+          <li>Cómo promptear imágenes con AI</li>
+          <li>Crear un master prompt para imágenes</li>
+          <li>Editar y refinar imágenes con AI</li>
+        </ul>
+      </div>
+
+      <div class="class-card reveal">
+        <div class="class-number">03</div>
+        <span class="class-badge">Clase 3</span>
+        <h3>AI para Videos</h3>
+        <ul>
+          <li>Modelos de AI para videos</li>
+          <li>Cómo promptear videos con AI</li>
+          <li>Hacer videos enteros con AI</li>
+          <li>Crear voces con AI</li>
+          <li>SFX y música con AI</li>
+        </ul>
+      </div>
+
+      <div class="class-card reveal">
+        <div class="class-number">04</div>
+        <span class="class-badge">Clase 4</span>
+        <h3>Nodos y Futuro</h3>
+        <ul>
+          <li>Qué son los nodos con AI</li>
+          <li>Cómo usar herramientas de nodos</li>
+          <li>Crear tu propia app de nodos</li>
+          <li>Ética y responsabilidad de la AI</li>
+          <li>El futuro de la AI</li>
+        </ul>
+      </div>
+
+      <div class="class-card extra-card reveal">
+        <span class="class-badge extra">Clases Extra</span>
+        <h3>Bonus exclusivos</h3>
+        <div class="extra-grid">
+          <div class="extra-item">
+            <h4>GPT Personalizado</h4>
+            <p>Armado de tu propio GPT customizado + Invitado sorpresa</p>
+          </div>
+          <div class="extra-item">
+            <h4>Videos con AI a fondo</h4>
+            <p>Masterclass extendida con invitado de cine con AI</p>
+          </div>
+          <div class="extra-item">
+            <h4>Ética y Futuro de la AI</h4>
+            <p>Clase especial con invitado sorpresa de lujo</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FORMAT -->
+<section id="formato">
+  <p class="section-label reveal">Modalidad</p>
+  <h2 class="section-title reveal">Cómo funciona</h2>
+  <div class="format-grid">
+    <div class="format-card reveal">
+      <div class="format-icon">📡</div>
+      <h3>En Vivo</h3>
+      <p>Clases semanales por Google Meet. Interacción directa con Ragaco, preguntas en tiempo real y práctica durante la sesión.</p>
+    </div>
+    <div class="format-card reveal">
+      <div class="format-icon">📼</div>
+      <h3>Grabado</h3>
+      <p>Todas las clases quedan grabadas en la plataforma Skool. Si no podés asistir, la tenés disponible cuando quieras.</p>
+    </div>
+    <div class="format-card reveal">
+      <div class="format-icon">👥</div>
+      <h3>Comunidad</h3>
+      <p>Acceso a la comunidad privada de alumnos en Skool. Networking, proyectos colaborativos y alianzas estratégicas.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BENEFITS -->
+<div class="benefits-section">
+  <div class="benefits-inner">
+    <p class="section-label reveal">Lo que te llevás</p>
+    <h2 class="section-title reveal">Beneficios</h2>
+    <div class="benefits-grid">
+      <div class="benefit-item reveal">
+        <span class="benefit-num">01</span>
+        <div class="benefit-content">
+          <h4>Dominio real de herramientas</h4>
+          <p>Aprendés a fondo las herramientas creativas con AI más demandadas del mercado actual. No teoría: práctica desde el día uno.</p>
+        </div>
+      </div>
+      <div class="benefit-item reveal">
+        <span class="benefit-num">02</span>
+        <div class="benefit-content">
+          <h4>Comunidad y alianzas</h4>
+          <p>Acceso a una red de creatives y profesionales con los mismos intereses. Alianzas estratégicas que van más allá del curso.</p>
+        </div>
+      </div>
+      <div class="benefit-item reveal">
+        <span class="benefit-num">03</span>
+        <div class="benefit-content">
+          <h4>Herramientas gratuitas</h4>
+          <p>Convenio con Endless para que los alumnos puedan usar herramientas de AI de su ecosistema sin costo durante la cursada.</p>
+        </div>
+      </div>
+      <div class="benefit-item reveal">
+        <span class="benefit-num">04</span>
+        <div class="benefit-content">
+          <h4>Certificado oficial</h4>
+          <p>Certificado al finalizar la cursada, avalado por Ragaco y su trayectoria internacional en la industria creativa.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 48px;">
+      <p class="section-label reveal" style="margin-bottom: 24px;">Compromisos del alumno</p>
+      <div class="resp-list">
+        <div class="resp-item reveal">Asistir a las clases. Los cupos son limitados y tu lugar tiene valor real.</div>
+        <div class="resp-item reveal">Completar las tareas asignadas durante el cursado para un avance óptimo.</div>
+        <div class="resp-item reveal">Entender que algunas herramientas tienen costo propio, más allá del acceso incluido.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<div class="pricing-section" id="pricing">
+  <div class="pricing-inner">
+    <p class="section-label reveal">Inversión</p>
+    <h2 class="section-title reveal">Precio del Programa</h2>
+    <div class="pricing-card reveal">
+      <p class="price-was">Precio regular: $800 USD</p>
+      <span class="price-badge">Precio especial</span>
+      <div class="price-main">$500</div>
+      <p class="price-desc">dólares · Podés reservar tu lugar con solo el <strong>10% del total</strong></p>
+      <a href="#" class="hero-cta" style="display:inline-block; margin-top: 8px;">Reservar mi lugar</a>
+      <div class="payment-methods">
+        <h4>Métodos de pago</h4>
+        <ul>
+          <li>Transferencia en dólares o pesos (cambio oficial al momento del pago)</li>
+          <li>PayPal · Cripto (USDT / USDC) · Bank of America</li>
+          <li>Tarjetas en cuotas vía MercadoPago (incluye intereses)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUOTE -->
+<div class="quote-section reveal">
+  <p class="quote-text">"El mundo está avanzando muy rápido. Este curso te da lo último y lo mejor listo a tus manos. Porque el futuro es para aquellos que se vuelven personas <em>empoderadas con AI</em>."</p>
+  <p class="quote-author">— Ragaco</p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">RAGACO</div>
+  <p class="footer-text">Curso de AI Generativa · Programa 2026</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

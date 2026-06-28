@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" fill="none">
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c8653a"/>
+      <stop offset="100%" stop-color="#a8512e"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d4a853"/>
+      <stop offset="100%" stop-color="#c49a44"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Icon: modular hexagon + 360 arc -->
+  <g transform="translate(20, 25)">
+    <!-- Hexagon base -->
+    <polygon points="40,0 74,14 74,46 40,60 6,46 6,14" fill="none" stroke="url(#accent)" stroke-width="3"/>
+    <!-- Inner hex (modularity) -->
+    <polygon points="40,12 60,20 60,40 40,48 20,40 20,20" fill="none" stroke="url(#gold)" stroke-width="2.5"/>
+    <!-- M letterform inside -->
+    <path d="M28,32 L34,22 L40,32 L46,22 L52,32" stroke="#c8653a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <!-- 360 arc -->
+    <path d="M2,52 C2,64 78,64 78,52" stroke="url(#gold)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <!-- Small dots -->
+    <circle cx="20" cy="20" r="2.5" fill="#d4a853"/>
+    <circle cx="60" cy="20" r="2.5" fill="#d4a853"/>
+    <circle cx="20" cy="40" r="2.5" fill="#d4a853"/>
+    <circle cx="60" cy="40" r="2.5" fill="#d4a853"/>
+  </g>
+
+  <!-- Text -->
+  <text x="108" y="52" font-family="'Playfair Display', 'Georgia', serif" font-size="32" font-weight="600" fill="#2c2420" letter-spacing="1">
+    Modu<tspan fill="#c8653a">Learn</tspan>
+  </text>
+  <text x="108" y="82" font-family="'Inter', 'Helvetica', sans-serif" font-size="20" font-weight="400" fill="#4a3f3a" letter-spacing="4">
+    360
+  </text>
+</svg>

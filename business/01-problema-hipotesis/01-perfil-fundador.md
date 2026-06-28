@@ -2,7 +2,7 @@
 
 ![Project Manager](https://img.shields.io/badge/Project%20Manager-8%2B%20years-blue)
 ![Web Developer](https://img.shields.io/badge/Web%20Developer-12%2B%20years-success)
-![Multimedia Technology](https://img.shields.io/badge/Bachelor-Multimedia%20Technology-orange)
+![Tecnología Multimedial](https://img.shields.io/badge/Tecnolog%C3%ADa%20Multimedial-Maim%C3%B3nides-blue)
 ![AI Tools](https://img.shields.io/badge/AI-Tools%20%7C%20ChatGPT%20%7C%20Gemini-ff69b4)
 ![Languages](https://img.shields.io/badge/Languages-EN%20%7C%20ES%20%7C%20PT-lightgrey)
 
@@ -64,7 +64,7 @@ timeline
 
 ### ¿Por qué estoy unicamente calificado?
 
-1. **Técnico + Docente** — Bachelor en Multimedia + di clases antes + usé Moodle
+1. **Técnico + Docente** — formado en Tecnología Multimedial en Maimónides + di clases desde los 16 + usé Moodle
 2. **PM experimentado** — 8+ años liderando equipos, sé ejecutar
 3. **AI actualizado** — Ya uso herramientas IA en mi flujo
 4. **Conexión institucional** — Amigo director de carrera en Maimónides

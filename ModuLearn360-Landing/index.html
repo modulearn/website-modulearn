@@ -1,246 +1,888 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ModuLearn 360 — Clases personalizadas de diseño web con IA</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Inter', sans-serif; color: #1a1a2e; line-height: 1.6; }
-        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ModuLearn 360 — Clases personalizadas de diseño web con IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf7f2; --bg-alt: #ffffff; --bg-warm: #f5ede4;
+    --accent: #c8653a; --accent-dark: #a8512e;
+    --text: #2c2420; --text-light: #4a3f3a; --text-muted: #8a7f78;
+    --gold: #d4a853; --nav-bg: rgba(250,247,242,0.92);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+  }
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-        /* Hero */
-        .hero {
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-            color: white; padding: 80px 0 60px; text-align: center;
-        }
-        .hero h1 { font-size: 3rem; font-weight: 800; margin-bottom: 16px; letter-spacing: -1px; }
-        .hero h1 span { background: linear-gradient(90deg, #e94560, #0f3460); padding: 0 8px; }
-        .hero .subtitle { font-size: 1.25rem; color: #a8b2d1; margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto; }
-        .hero .badge {
-            display: inline-block; background: rgba(233,69,96,0.2); color: #e94560;
-            border: 1px solid rgba(233,69,96,0.3); padding: 6px 16px; border-radius: 20px;
-            font-size: 0.85rem; font-weight: 600; margin-bottom: 20px;
-        }
-        .btn {
-            display: inline-block; padding: 14px 36px; border-radius: 8px;
-            font-weight: 600; font-size: 1rem; text-decoration: none; transition: all 0.3s;
-        }
-        .btn-primary { background: #e94560; color: white; }
-        .btn-primary:hover { background: #d63851; transform: translateY(-2px); }
-        .btn-outline { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.3); margin-left: 12px; }
-        .btn-outline:hover { border-color: #e94560; color: #e94560; }
-        .hero-buttons { margin-top: 8px; }
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 16px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(44,36,32,0.06);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 600;
+    color: var(--text);
+    letter-spacing: 0.5px;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a {
+    font-size: 0.85rem; color: var(--text-light);
+    text-decoration: none; transition: color 0.2s; font-weight: 400;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--accent); color: white !important;
+    padding: 10px 24px; font-weight: 600; font-size: 0.8rem !important;
+    transition: background 0.2s; text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--accent-dark) !important; }
 
-        /* Cupones */
-        .cupones {
-            background: #f8f9fc; padding: 60px 0; text-align: center;
-        }
-        .cupones h2 { font-size: 2rem; margin-bottom: 40px; }
-        .cupones-grid { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
-        .cupon-card {
-            background: white; border-radius: 12px; padding: 28px; width: 220px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.06); transition: transform 0.3s;
-        }
-        .cupon-card:hover { transform: translateY(-4px); }
-        .cupon-card .numero { font-size: 2.5rem; font-weight: 800; color: #e94560; }
-        .cupon-card .descuento { font-size: 1.5rem; font-weight: 700; margin: 8px 0; }
-        .cupon-card .precio { color: #64748b; font-size: 0.9rem; }
-        .cupon-card .precio-final { font-size: 1.1rem; font-weight: 700; color: #1a1a2e; margin-top: 8px; }
+  /* SECTION SHARED */
+  section { padding: 100px 0; }
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600; line-height: 1.15;
+    margin-bottom: 16px; color: var(--text);
+  }
+  .section-desc {
+    font-size: 1rem; color: var(--text-light);
+    max-width: 560px; line-height: 1.7;
+  }
 
-        /* Como funciona */
-        .como-funciona { padding: 60px 0; }
-        .como-funciona h2 { text-align: center; font-size: 2rem; margin-bottom: 40px; }
-        .pasos { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
-        .paso {
-            background: #f8f9fc; border-radius: 12px; padding: 24px; width: 200px; text-align: center;
-        }
-        .paso .icono { font-size: 2rem; margin-bottom: 8px; }
-        .paso h3 { font-size: 1rem; margin-bottom: 8px; }
-        .paso p { font-size: 0.85rem; color: #64748b; }
-        .paso .step { display: inline-block; background: #e94560; color: white; width: 28px; height: 28px; line-height: 28px; border-radius: 50%; font-size: 0.8rem; font-weight: 700; margin-bottom: 8px; }
+  /* HERO */
+  .hero {
+    min-height: 75vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    text-align: center;
+    padding: 110px 24px 50px;
+    position: relative;
+    background: linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 100%);
+  }
+  .hero-tagline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    font-style: italic; color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5.5vw, 4rem);
+    font-weight: 600; line-height: 1.05;
+    color: var(--text); margin-bottom: 24px;
+  }
+  .hero-subtitle {
+    font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+    color: var(--text-light);
+    max-width: 580px; margin: 0 auto 28px;
+    line-height: 1.7;
+  }
+  .hero-pills {
+    display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+    margin-bottom: 32px;
+  }
+  .hero-pill {
+    padding: 6px 18px; font-size: 0.75rem;
+    border: 1px solid rgba(44,36,32,0.12);
+    color: var(--text-light); background: rgba(255,255,255,0.6);
+    letter-spacing: 1px;
+  }
+  .hero-cta {
+    display: inline-block;
+    background: var(--accent); color: white;
+    padding: 18px 48px;
+    font-size: 0.95rem; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(200,101,58,0.25);
+  }
+  .hero-cta:hover { transform: scale(1.06); background: #8e4427; }
 
-        /* Propuesta */
-        .propuesta { padding: 60px 0; background: #1a1a2e; color: white; }
-        .propuesta h2 { text-align: center; font-size: 2rem; margin-bottom: 40px; }
-        .dif-grid { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
-        .dif-item { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 24px; width: 240px; text-align: center; }
-        .dif-item .icono { font-size: 2rem; margin-bottom: 8px; }
-        .dif-item h3 { font-size: 1rem; margin-bottom: 8px; }
-        .dif-item p { font-size: 0.85rem; color: #a8b2d1; }
+  /* FILOSOFIA */
+  .filosofia { background: var(--bg-alt); }
+  .filosofia-header { text-align: center; margin-bottom: 60px; }
+  .filosofia-header .section-desc { margin: 0 auto; }
+  .filosofia-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px; background: rgba(44,36,32,0.06);
+  }
+  .filosofia-card {
+    background: var(--bg-alt); padding: 48px 36px;
+    transition: background 0.2s;
+  }
+  .filosofia-card:hover { background: var(--bg-warm); }
+  .filosofia-card .icon { font-size: 2.2rem; margin-bottom: 16px; }
+  .filosofia-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; margin-bottom: 12px;
+  }
+  .filosofia-card p {
+    font-size: 0.9rem; color: var(--text-light); line-height: 1.7;
+  }
 
-        /* Sobre mi */
-        .sobre-mi { padding: 60px 0; }
-        .sobre-mi h2 { text-align: center; font-size: 2rem; margin-bottom: 40px; }
-        .perfil { display: flex; gap: 40px; align-items: center; max-width: 700px; margin: 0 auto; }
-        .perfil-foto { width: 140px; height: 140px; border-radius: 50%; background: linear-gradient(135deg, #e94560, #0f3460); display: flex; align-items: center; justify-content: center; font-size: 3rem; color: white; flex-shrink: 0; }
-        .perfil-info h3 { font-size: 1.3rem; }
-        .perfil-info .tag { display: inline-block; background: #f8f9fc; padding: 4px 12px; border-radius: 12px; font-size: 0.8rem; color: #64748b; margin: 4px 4px 0 0; }
+  /* ABOUT */
+  .stats-row {
+    display: flex; gap: 32px; justify-content: center;
+    margin: 32px 0 24px; flex-wrap: wrap;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 700; color: var(--accent);
+  }
+  .stat-label { font-size: 0.78rem; color: var(--text-light); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 60px; align-items: start;
+  }
+  .about-photo {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .photo-wrap { display: inline-block; position: relative; }
+  .photo-wrap img {
+    width: 260px; height: 260px; object-fit: cover;
+    display: block; transition: all 0.4s ease;
+  }
 
-        /* CTA Final */
-        .cta-final {
-            background: linear-gradient(135deg, #e94560, #d63851); color: white;
-            text-align: center; padding: 80px 0;
-        }
-        .cta-final h2 { font-size: 2.2rem; margin-bottom: 12px; }
-        .cta-final p { font-size: 1.1rem; margin-bottom: 24px; opacity: 0.9; }
-        .cta-final .btn { background: white; color: #1a1a2e; }
-        .cta-final .btn:hover { background: #f0f0f0; }
+  .photo-wrap.effect-circle-gold img {
+    border-radius: 50%;
+    filter: sepia(0.2) saturate(1.1) brightness(1.05);
+    box-shadow: 0 0 0 3px #faf7f2, 0 0 0 6px var(--gold), 0 8px 32px rgba(0,0,0,0.1);
+  }
+  .about-body .bio {
+    font-size: 0.92rem; color: var(--text-light); line-height: 1.8;
+    margin-bottom: 20px;
+  }
+  .about-body .quote {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: 1.05rem; color: var(--text);
+    border-left: 3px solid var(--accent); padding-left: 20px;
+    margin-bottom: 20px;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 0.75rem; padding: 4px 14px;
+    background: var(--bg-warm); color: var(--text-light);
+  }
 
-        /* Footer */
-        footer { padding: 24px 0; text-align: center; color: #64748b; font-size: 0.85rem; }
+  /* CURSO */
+  .curso { background: var(--text); color: var(--bg); }
+  .curso .section-label { color: var(--gold); }
+  .curso .section-title { color: var(--bg); }
+  .curso .section-desc { color: rgba(255,255,255,0.6); }
+  .curso-header { text-align: center; margin-bottom: 60px; }
+  .curso-header .section-desc { margin: 0 auto; }
+  .curso-badge {
+    display: inline-block;
+    border: 1px solid var(--gold); color: var(--gold);
+    font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase;
+    padding: 6px 18px; margin-bottom: 16px;
+  }
 
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2rem; }
-            .perfil { flex-direction: column; text-align: center; }
-            .btn-outline { margin-left: 0; margin-top: 12px; }
-        }
-    </style>
+  .curso-tabs {
+    display: flex; gap: 0; margin-bottom: 32px;
+    justify-content: center;
+  }
+  .curso-tab {
+    padding: 10px 24px; cursor: pointer;
+    font-size: 0.78rem; font-weight: 500;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: transparent; color: rgba(255,255,255,0.5);
+    transition: all 0.2s;
+  }
+  .curso-tab.active { background: var(--gold); color: var(--text); border-color: var(--gold); }
+  .curso-tab:hover:not(.active) { background: rgba(255,255,255,0.06); }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  .tab-content-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px; align-items: center;
+  }
+  .tab-content-inner .tab-info .clase-num {
+    font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 8px;
+  }
+  .tab-content-inner .tab-info h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; margin-bottom: 12px; color: white;
+  }
+  .tab-content-inner .tab-info p {
+    font-size: 0.88rem; color: rgba(255,255,255,0.6); line-height: 1.7;
+  }
+  .tab-content-inner .tab-info .tops { margin-top: 12px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .tab-content-inner .tab-info .tops span {
+    font-size: 0.7rem; padding: 4px 12px;
+    background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.5);
+  }
+  .tab-progress { width: 100%; }
+  .tab-progress .bar-track {
+    height: 4px; background: rgba(255,255,255,0.06);
+    border-radius: 2px; overflow: hidden; margin-bottom: 16px;
+  }
+  .tab-progress .bar-fill {
+    height: 100%; border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    transition: width 0.6s ease;
+  }
+  .tab-progress .steps {
+    display: flex; justify-content: space-between;
+  }
+  .tab-progress .steps span {
+    font-size: 0.65rem; color: rgba(255,255,255,0.3);
+    text-align: center; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .tab-progress .steps span.done { color: rgba(255,255,255,0.5); }
+  .tab-progress .steps span.active { color: var(--gold); font-weight: 600; }
+  .curso-stack {
+    margin-top: 48px; text-align: center;
+    padding: 48px; background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .curso-stack h4 {
+    font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 20px;
+  }
+  .stack-items {
+    display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+  }
+  .stack-item {
+    font-size: 0.8rem; color: rgba(255,255,255,0.65);
+    padding: 8px 16px; background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* TESTIMONIOS */
+  .testimonios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 48px;
+  }
+  .testimonio-card {
+    background: var(--bg-alt); padding: 32px 24px;
+    border: 1px solid rgba(44,36,32,0.06);
+  }
+  .testimonio-card .stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 12px; }
+  .testimonio-card blockquote {
+    font-size: 0.85rem; color: var(--text-light);
+    line-height: 1.7; font-style: italic; margin-bottom: 16px;
+  }
+  .testimonio-card .author {
+    font-size: 0.8rem; font-weight: 600; color: var(--text);
+  }
+  .testimonio-card .author span {
+    display: block; font-weight: 400; font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  /* MÉTODO */
+  .metodo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px; margin-top: 48px;
+  }
+  .metodo-step {
+    text-align: center; padding: 32px 20px;
+    background: var(--bg-alt);
+    border: 1px solid rgba(44,36,32,0.06);
+    position: relative; overflow: hidden;
+    transition: transform 0.2s; z-index: 0;
+  }
+  .metodo-step:hover { transform: translateY(-4px); }
+  .metodo-step::after {
+    content: ''; position: absolute; bottom: 0; left: -100%;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    animation: borderSlide 2.5s ease-in-out infinite;
+  }
+  .metodo-step:nth-child(1)::after { animation-delay: 0s; }
+  .metodo-step:nth-child(2)::after { animation-delay: 0.6s; }
+  .metodo-step:nth-child(3)::after { animation-delay: 1.2s; }
+  .metodo-step:nth-child(4)::after { animation-delay: 1.8s; }
+  @keyframes borderSlide {
+    0% { left: -100%; }
+    50% { left: 0; }
+    100% { left: 100%; }
+  }
+  .metodo-step .step-num {
+    display: inline-block;
+    width: 32px; height: 32px; line-height: 32px;
+    background: var(--accent); color: white;
+    font-size: 0.8rem; font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .metodo-step .icon { font-size: 1.8rem; margin-bottom: 12px; }
+  .metodo-step h4 { font-size: 0.95rem; margin-bottom: 8px; }
+  .metodo-step p {
+    font-size: 0.82rem; color: var(--text-light); line-height: 1.5;
+  }
+
+  /* FAQ */
+  .faq-list {
+    max-width: 680px; margin: 48px auto 0;
+  }
+  .faq-item {
+    border-bottom: 1px solid rgba(44,36,32,0.08);
+    padding: 20px 0;
+  }
+  .faq-q {
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; font-weight: 500; font-size: 0.95rem;
+  }
+  .faq-q .arrow { transition: transform 0.3s; font-size: 0.8rem; }
+  .faq-item.open .faq-q .arrow { transform: rotate(180deg); }
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.3s, padding 0.3s;
+    font-size: 0.85rem; color: var(--text-light); line-height: 1.7;
+  }
+  .faq-item.open .faq-a {
+    max-height: 300px; padding-top: 16px;
+  }
+
+  /* CUPONES */
+  .cupones { background: var(--bg-warm); text-align: center; }
+  .cupones .section-desc { margin: 0 auto 40px; }
+  .cupones-grid {
+    display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+  }
+  .cupon-card {
+    background: var(--bg-alt); padding: 32px 24px; width: 220px;
+    border: 1px solid rgba(44,36,32,0.06);
+    position: relative; overflow: hidden;
+    transition: transform 0.2s; z-index: 0;
+  }
+  .cupon-card:hover { transform: translateY(-4px); }
+  .cupon-card::after {
+    content: ''; position: absolute; bottom: 0; left: -100%;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    animation: borderSlide 2.5s ease-in-out infinite;
+  }
+  .cupon-card:nth-child(1)::after { animation-delay: 0s; }
+  .cupon-card:nth-child(2)::after { animation-delay: 0.6s; }
+  .cupon-card:nth-child(3)::after { animation-delay: 1.2s; }
+  .cupon-card .numero {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: var(--accent);
+  }
+  .cupon-card .descuento {
+    font-size: 1.6rem; font-weight: 700;
+    margin: 8px 0; color: var(--text);
+  }
+  .cupon-card .precio-old { font-size: 0.85rem; color: var(--text-muted); text-decoration: line-through; }
+  .cupon-card .precio-final {
+    font-size: 1.15rem; font-weight: 600;
+    color: var(--text); margin-top: 8px;
+  }
+  .cupon-card .cupo-label {
+    font-size: 0.7rem; color: var(--text-muted);
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-top: 12px; padding-top: 12px;
+    border-top: 1px solid rgba(44,36,32,0.06);
+  }
+  .cupon-card .cupo-cta {
+    display: inline-block; margin-top: 14px;
+    background: var(--accent); color: white;
+    padding: 10px 20px; font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    text-decoration: none; transition: all 0.3s;
+  }
+  .cupon-card .cupo-cta:hover { background: var(--accent-dark); transform: scale(1.06); }
+
+  /* WHATSAPP FLOAT */
+  .wa-float {
+    position: fixed; bottom: 24px; right: 24px; z-index: 999;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: #25D366; color: white;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.5); }
+  .wa-float svg { width: 28px; height: 28px; fill: white; }
+
+  /* CTA */
+  .cta-section {
+    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    color: white; text-align: center;
+    padding: 100px 0;
+  }
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 16px;
+  }
+  .cta-section p {
+    font-size: 1.05rem; opacity: 0.9;
+    max-width: 500px; margin: 0 auto 36px;
+  }
+  .cta-section .cta-button {
+    display: inline-block;
+    background: white; color: var(--text);
+    padding: 16px 44px;
+    font-size: 0.9rem; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; text-decoration: none;
+    transition: all 0.3s;
+  }
+  .cta-section .cta-button:hover { background: var(--bg-warm); transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    padding: 40px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+    background: var(--text); color: rgba(255,255,255,0.45);
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; color: rgba(255,255,255,0.8);
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-text { font-size: 0.8rem; }
+  .footer-links { display: flex; gap: 20px; }
+  .footer-links a {
+    font-size: 0.8rem; color: rgba(255,255,255,0.45);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(44px);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  .reveal-group > .reveal:nth-child(1) { transition-delay: 0s; }
+  .reveal-group > .reveal:nth-child(2) { transition-delay: 0.1s; }
+  .reveal-group > .reveal:nth-child(3) { transition-delay: 0.2s; }
+  .reveal-group > .reveal:nth-child(4) { transition-delay: 0.3s; }
+  .reveal-group > .reveal:nth-child(5) { transition-delay: 0.4s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .nav-links a { display: none; }
+    .nav-links .nav-cta { display: inline-block; }
+    .hero { padding: 120px 24px 60px; }
+    .filosofia-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 32px; }
+    .about-photo { margin: 0 auto; }
+    .photo-wrap img { width: 200px; height: 200px; }
+    .testimonios-grid { grid-template-columns: 1fr; }
+    .metodo-grid { grid-template-columns: 1fr 1fr; }
+    .tab-content-inner { grid-template-columns: 1fr; }
+
+    .curso-tabs { flex-wrap: wrap; }
+    section { padding: 72px 0; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
 </head>
 <body>
 
-    <!-- Hero -->
-    <section class="hero">
-        <div class="container">
-            <div class="badge">Lanzamiento — Cupos limitados</div>
-            <h1>Tu web con IA,<br>a tu medida y acompañado</h1>
-            <p class="subtitle">Clases personalizadas de diseño web con inteligencia artificial. En vivo, sin código, con un profesor que se adapta a vos.</p>
-            <div class="hero-buttons">
-                <a href="https://wa.me/5491130066284?text=Hola%20Matias%21%20Quiero%20saber%20mas%20sobre%20ModuLearn%20360" class="btn btn-primary" target="_blank">Quiero mi asesoría gratis</a>
-                <a href="#como-funciona" class="btn btn-outline">Cómo funciona</a>
-            </div>
-        </div>
-    </section>
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Modu<span>Learn</span> 360</div>
+  <div class="nav-links">
+    <a href="#filosofia">Filosofía</a>
+    <a href="#about">Quién soy</a>
+    <a href="#curso">El curso</a>
+    <a href="#testimonios">Testimonios</a>
+    <a href="#faq">FAQ</a>
+    <a href="#cupones">Cupos</a>
+    <a href="https://wa.me/5491130066284?text=Hola%20Matias%20quiero%20saber%20mas%20sobre%20ModuLearn%20360" class="nav-cta">Asesoría gratis</a>
+  </div>
+</nav>
 
-    <!-- Cupones de lanzamiento -->
-    <section class="cupones">
-        <div class="container">
-            <h2>🎉 Lanzamiento — Cupos con descuento</h2>
-            <div class="cupones-grid">
-                <div class="cupon-card">
-                    <div class="numero">#1</div>
-                    <div class="descuento">60% OFF</div>
-                    <div class="precio">Precio normal: $300k</div>
-                    <div class="precio-final">$120.000 ARS</div>
-                </div>
-                <div class="cupon-card">
-                    <div class="numero">#2</div>
-                    <div class="descuento">40% OFF</div>
-                    <div class="precio">Precio normal: $300k</div>
-                    <div class="precio-final">$180.000 ARS</div>
-                </div>
-                <div class="cupon-card">
-                    <div class="numero">#3</div>
-                    <div class="descuento">20% OFF</div>
-                    <div class="precio">Precio normal: $300k</div>
-                    <div class="precio-final">$240.000 ARS</div>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- HERO -->
+<section class="hero reveal-group">
+  <p class="hero-tagline reveal">El lado humano de la IA</p>
+  <h1 class="hero-title reveal">Diseño web con IA,<br>en vivo y a tu ritmo</h1>
+  <p class="hero-subtitle reveal">Clases individuales con un profe real. Armamos el curso juntos. Al finalizar, tu sitio web funcionando en línea.</p>
+  <div class="hero-pills reveal">
+    <span class="hero-pill">Clases individuales</span>
+    <span class="hero-pill">Currícula a tu medida</span>
+    <span class="hero-pill">Sin cursos grabados</span>
+  </div>
+  <a href="https://wa.me/5491130066284?text=Hola%20Matias%20quiero%20agendar%20mi%20asesoria%20gratuita%20de%20ModuLearn%20360" class="hero-cta reveal">Asesoría gratis · 30 min</a>
+  
+</section>
 
-    <!-- Como funciona -->
-    <section class="como-funciona" id="como-funciona">
-        <div class="container">
-            <h2>Así funciona</h2>
-            <div class="pasos">
-                <div class="paso">
-                    <div class="step">1</div>
-                    <div class="icono">💬</div>
-                    <h3>Contactame</h3>
-                    <p>Por WhatsApp o mail, sin compromiso</p>
-                </div>
-                <div class="paso">
-                    <div class="step">2</div>
-                    <div class="icono">🎯</div>
-                    <h3>Asesoría gratis</h3>
-                    <p>30 min, conocemos tu proyecto y armamos la currícula</p>
-                </div>
-                <div class="paso">
-                    <div class="step">3</div>
-                    <div class="icono">📋</div>
-                    <h3>Presupuesto</h3>
-                    <p>Te envio los temas, duración y costo a medida</p>
-                </div>
-                <div class="paso">
-                    <div class="step">4</div>
-                    <div class="icono">🚀</div>
-                    <h3>Tu web lista</h3>
-                    <p>Clases en vivo hasta que tu web esté funcionando</p>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- FILOSOFIA -->
+<section class="filosofia" id="filosofia">
+  <div class="container">
+    <div class="filosofia-header reveal-group">
+      <p class="section-label reveal">Nuestra forma de enseñar</p>
+      <h2 class="section-title reveal">Una filosofía, un método</h2>
+      <p class="section-desc reveal">Cada persona aprende distinto. Por eso cada curso se arma desde cero con vos.</p>
+    </div>
+    <div class="filosofia-grid reveal-group">
+      <div class="filosofia-card reveal">
+        <div class="icon">🧩</div>
+        <h3>Currícula modular</h3>
+        <p>Armamos el curso juntos: elegís los temas que necesitás y dejás afuera lo que ya sabés. La duración y el precio se ajustan a tu medida.</p>
+      </div>
+      <div class="filosofia-card reveal">
+        <div class="icon">👤</div>
+        <h3>Clases individuales</h3>
+        <p>Un profe solo para vos. Sin grabaciones, sin cursos masivos. Preguntás sin vergüenza, avanzás a tu ritmo.</p>
+      </div>
+      <div class="filosofia-card reveal">
+        <div class="icon">🤝</div>
+        <h3>Acompañamiento real</h3>
+        <p>Entendés cómo lo que creás se traduce a código, ganás independencia y tenés a alguien al lado en el proceso.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- Propuesta de valor -->
-    <section class="propuesta">
-        <div class="container">
-            <h2>¿Por qué ModuLearn 360?</h2>
-            <div class="dif-grid">
-                <div class="dif-item">
-                    <div class="icono">🧩</div>
-                    <h3>Totalmente personalizado</h3>
-                    <p>Armamos el curso juntos según lo que ya sabés y lo que necesitás</p>
-                </div>
-                <div class="dif-item">
-                    <div class="icono">👨‍🏫</div>
-                    <h3>Clases en vivo</h3>
-                    <p>Zoom o Meet, con un profe que te acompaña a tu ritmo</p>
-                </div>
-                <div class="dif-item">
-                    <div class="icono">❤️</div>
-                    <h3>Sin vergüenza</h3>
-                    <p>Preguntá lo que quieras, no hay cursos grabados ni clases masivas</p>
-                </div>
-                <div class="dif-item">
-                    <div class="icono">💰</div>
-                    <h3>Pagás por lo que usás</h3>
-                    <p>Sin relleno. Si ya sabés algo, lo saltamos y pagás menos</p>
-                </div>
-            </div>
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div style="text-align:center;">
+      <p class="section-label reveal">Quién da las clases</p>
+      <h2 class="section-title reveal">Matías Macri</h2>
+    </div>
+    <div class="stats-row reveal-group">
+      <div class="stat-item reveal"><div class="stat-num"><span class="num" data-target="20">0</span><span class="suf">+</span></div><div class="stat-label">años en industria IT</div></div>
+      <div class="stat-item reveal"><div class="stat-num"><span class="num" data-target="8">0</span><span class="suf">+</span></div><div class="stat-label">años liderando proyectos</div></div>
+      <div class="stat-item reveal"><div class="stat-num"><span class="num" data-target="100">0</span><span class="suf">+</span></div><div class="stat-label">alumnos formados</div></div>
+    </div>
+    <div class="about-grid" style="margin-top:24px;">
+      <div class="about-photo reveal"><div class="photo-wrap effect-circle-gold"><img src="images/profile.png" alt="Matías Macri"></div></div>
+      <div class="about-body reveal">
+        <div class="bio">
+          <p>Project Manager con más de 8 años liderando equipos tech en empresas globales. Desarrollador web desde los 16, formación en Tecnología Multimedial en Universidad Maimónides, estudios en Universidad de Palermo y UTN.</p>
+          <p style="margin-top:12px;">Actualmente dictando un curso de diseño web con IA para emprendedores en conjunto con el Gobierno de la Ciudad de Buenos Aires.</p>
         </div>
-    </section>
+        <div class="quote">"Compartir el saber y no ser egoísta con eso es fundamental."</div>
+        <div class="tags">
+          <span class="tag">🎓 Tecnología Multimedial</span>
+          <span class="tag">🤖 IA aplicada</span>
+          <span class="tag">🗣️ ES / EN / PT</span>
+        </div>
+        <div style="margin-top:16px;">
+          <a href="https://www.linkedin.com/in/matias-macri" target="_blank" style="color:var(--accent);text-decoration:none;font-size:0.85rem;font-weight:600;">LinkedIn →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- Sobre mi -->
-    <section class="sobre-mi">
-        <div class="container">
-            <h2>Quien da las clases</h2>
-            <div class="perfil">
-                <div class="perfil-foto">MM</div>
-                <div class="perfil-info">
-                    <h3>Matías Macri</h3>
-                    <p style="color:#64748b; margin-bottom:12px;">Project Manager & Desarrollador Web — 12+ años</p>
-                    <div>
-                        <span class="tag">🎓 Bachelor Multimedia</span>
-                        <span class="tag">💻 HTML/CSS/PHP/WordPress</span>
-                        <span class="tag">🤖 ChatGPT / Gemini</span>
-                        <span class="tag">🌎 EN / ES / PT</span>
-                        <span class="tag">📚 Docente desde los 16</span>
-                    </div>
-                    <p style="margin-top:12px; font-size:0.9rem; color:#64748b;">
-                        "Enseñar es lo más hermoso que hay. Compartir el saber y no ser egoísta con eso es fundamental."
-                    </p>
-                </div>
-            </div>
+<!-- CURSO -->
+<section class="curso" id="curso">
+  <div class="container">
+    <div class="curso-header">
+      <p class="section-label reveal">Primer curso</p>
+      <span class="curso-badge reveal">Diseño Web con IA</span>
+      <h2 class="section-title reveal">Creá la web de tu emprendimiento</h2>
+      <p class="section-desc reveal">4 clases en vivo, de 2 a 3 horas cada una. Sin conocimientos previos. Al finalizar, tu sitio web funcionando en línea.</p>
+    </div>
+    <div class="curso-tabs reveal">
+      <div class="curso-tab active" data-tab="1">Clase 1</div>
+      <div class="curso-tab" data-tab="2">Clase 2</div>
+      <div class="curso-tab" data-tab="3">Clase 3</div>
+      <div class="curso-tab" data-tab="4">Clase 4</div>
+    </div>
+    <div class="tab-content active" data-tab="1">
+      <div class="tab-content-inner">
+        <div class="tab-info">
+          <p class="clase-num">Clase 1</p>
+          <h4>IA + primeros pasos</h4>
+          <p>Qué es la inteligencia artificial aplicada al desarrollo web. Instalación de herramientas. Creación de tu primer archivo. Entendés cómo tu idea se traduce a código.</p>
+          <div class="tops"><span>Setup</span><span>HTML/CSS base</span><span>OpenCode</span></div>
         </div>
-    </section>
+        <div class="tab-progress">
+          <div class="bar-track"><div class="bar-fill" style="width:25%"></div></div>
+          <div class="steps"><span class="active">Setup</span><span>Estructura</span><span>Desarrollo</span><span>Publicación</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-content" data-tab="2">
+      <div class="tab-content-inner">
+        <div class="tab-info">
+          <p class="clase-num">Clase 2</p>
+          <h4>Research, estructura y contenido</h4>
+          <p>Investigación de mercado con IA. Definición del sitio, mapa de navegación, generación de textos y armado del contenido visual de tu web.</p>
+          <div class="tops"><span>UX Writing</span><span>Prompt engineering</span><span>Canva</span></div>
+        </div>
+        <div class="tab-progress">
+          <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
+          <div class="steps"><span class="done">Setup</span><span class="active">Estructura</span><span>Desarrollo</span><span>Publicación</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-content" data-tab="3">
+      <div class="tab-content-inner">
+        <div class="tab-info">
+          <p class="clase-num">Clase 3</p>
+          <h4>Desarrollo y componentes</h4>
+          <p>Generación del sitio completo con IA. Formulario de contacto, galería de imágenes, botón de WhatsApp, páginas internas. Tu web empieza a tomar forma.</p>
+          <div class="tops"><span>Formularios</span><span>Galería</span><span>Componentes</span></div>
+        </div>
+        <div class="tab-progress">
+          <div class="bar-track"><div class="bar-fill" style="width:75%"></div></div>
+          <div class="steps"><span class="done">Setup</span><span class="done">Estructura</span><span class="active">Desarrollo</span><span>Publicación</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-content" data-tab="4">
+      <div class="tab-content-inner">
+        <div class="tab-info">
+          <p class="clase-num">Clase 4</p>
+          <h4>Optimización y publicación</h4>
+          <p>SEO, accesibilidad web (WCAG), datos estructurados. Publicación en Netlify con dominio propio. Tu sitio online y listo para compartir.</p>
+          <div class="tops"><span>SEO</span><span>Accesibilidad</span><span>Publicación</span></div>
+        </div>
+        <div class="tab-progress">
+          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+          <div class="steps"><span class="done">Setup</span><span class="done">Estructura</span><span class="done">Desarrollo</span><span class="active">Publicación</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="curso-stack reveal">
+      <h4>Stack tecnológico del curso</h4>
+      <div class="stack-items">
+        <span class="stack-item">OpenCode + BigPickle</span>
+        <span class="stack-item">Gemini / DeepSeek</span>
+        <span class="stack-item">Git + GitHub</span>
+        <span class="stack-item">Netlify</span>
+        <span class="stack-item">Canva / Photopea</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- CTA Final -->
-    <section class="cta-final">
-        <div class="container">
-            <h2>¿Listo para tener tu web?</h2>
-            <p>Agendá tu asesoría gratuita de 30 min. Sin compromiso, solo para conocernos.</p>
-            <a href="https://wa.me/5491130066284?text=Hola%20Matias%21%20Quiero%20agendar%20mi%20asesoria%20gratuita%20de%20ModuLearn%20360" class="btn" target="_blank">Escribime por WhatsApp</a>
-        </div>
-    </section>
+<!-- TESTIMONIOS (oculto hasta tener alumnos reales)
+<section id="testimonios">
+  <div class="container">
+    <div style="text-align:center;">
+      <p class="section-label reveal">Lo que dicen</p>
+      <h2 class="section-title reveal">Testimonios</h2>
+      <p class="section-desc reveal" style="margin:0 auto 8px;">Próximamente: experiencias de alumnos reales.</p>
+    </div>
+    <div class="testimonios-grid reveal-group">
+      <div class="testimonio-card reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Aprendí más en 4 clases que en meses viendo tutoriales. La atención personalizada hace toda la diferencia."</blockquote>
+        <div class="author">— Próximo alumno <span>Emprendedora</span></div>
+      </div>
+      <div class="testimonio-card reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>"No sabía nada de código y terminé con mi web funcionando. El método paso a paso es increíble."</blockquote>
+        <div class="author">— Próximo alumno <span>Emprendedor</span></div>
+      </div>
+      <div class="testimonio-card reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>"La asesoría gratuita me ayudó a entender exactamente lo que necesitaba. Muy recomendable."</blockquote>
+        <div class="author">— Próximo alumno <span>Profesional</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+-->
 
-    <footer>
-        <div class="container">
-            <p>ModuLearn 360 — Macri.fernandez@gmail.com — Buenos Aires, Argentina</p>
-        </div>
-    </footer>
+<!-- MÉTODO -->
+<section style="background:var(--bg-warm);">
+  <div class="container">
+    <div style="text-align:center;">
+      <p class="section-label reveal">De principio a fin</p>
+      <h2 class="section-title reveal">Cómo funciona</h2>
+      <p class="section-desc reveal" style="margin:0 auto 8px;">Desde que te contactás hasta que tenés tu web funcionando.</p>
+    </div>
+    <div class="metodo-grid reveal-group">
+      <div class="metodo-step reveal">
+        <div class="step-num">1</div>
+        <div class="icon">💬</div>
+        <h4>Contacto</h4>
+        <p>Me escribís por WhatsApp o mail. Sin compromiso.</p>
+      </div>
+      <div class="metodo-step reveal">
+        <div class="step-num">2</div>
+        <div class="icon">📋</div>
+        <h4>Formulario</h4>
+        <p>Te envío un breve formulario para conocer tu proyecto y tu nivel.</p>
+      </div>
+      <div class="metodo-step reveal">
+        <div class="step-num">3</div>
+        <div class="icon">🎯</div>
+        <h4>Asesoría gratis</h4>
+        <p>30 minutos. Definimos la currícula a medida y el presupuesto.</p>
+      </div>
+      <div class="metodo-step reveal">
+        <div class="step-num">4</div>
+        <div class="icon">🚀</div>
+        <h4>Tu web online</h4>
+        <p>Empezamos las clases. Al finalizar, tu sitio publicado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div style="text-align:center;">
+      <p class="section-label reveal">Dudas frecuentes</p>
+      <h2 class="section-title reveal">Preguntas frecuentes</h2>
+    </div>
+    <div class="faq-list reveal-group">
+      <div class="faq-item open reveal" onclick="this.classList.toggle('open')">
+        <div class="faq-q">¿Necesito saber programación? <span class="arrow">▾</span></div>
+        <div class="faq-a">No, para nada. El curso está diseñado para personas sin experiencia previa. Arrancamos desde cero y avanzamos paso a paso.</div>
+      </div>
+      <div class="faq-item reveal" onclick="this.classList.toggle('open')">
+        <div class="faq-q">¿Qué pasa si no puedo una clase? <span class="arrow">▾</span></div>
+        <div class="faq-a">No hay problema. Coordinamos la recuperación según tu disponibilidad. Las clases se adaptan a vos, no al revés.</div>
+      </div>
+      <div class="faq-item reveal" onclick="this.classList.toggle('open')">
+        <div class="faq-q">¿Cuánto cuesta el curso? <span class="arrow">▾</span></div>
+        <div class="faq-a">El precio depende de la currícula que armemos juntos. Base: 4 clases desde $250.000. En la asesoría gratuita te damos el presupuesto exacto.</div>
+      </div>
+      <div class="faq-item reveal" onclick="this.classList.toggle('open')">
+        <div class="faq-q">¿La asesoría es realmente gratis? <span class="arrow">▾</span></div>
+        <div class="faq-a">Sí, sin compromiso ni costo. Son 30 minutos para conocernos, entender tu proyecto y ver si el curso es para vos.</div>
+      </div>
+      <div class="faq-item reveal" onclick="this.classList.toggle('open')">
+        <div class="faq-q">¿Por qué pagar si hay tutoriales gratis? <span class="arrow">▾</span></div>
+        <div class="faq-a">Los tutoriales son genéricos. Acá tenés a alguien que resuelve exactamente tu problema, sin perder horas buscando el video indicado. La IA acelera todo: lo que a un tutorial le lleva 10 videos, acá lo resolvemos en 2 clases. Además, preguntás sin vergüenza y adaptamos el ritmo a tu velocidad.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUPONES -->
+<section class="cupones" id="cupones">
+  <div class="container">
+    <p class="section-label reveal">Lanzamiento</p>
+    <h2 class="section-title reveal">Cupos con descuento</h2>
+    <p class="section-desc reveal">Los primeros 3 alumnos obtienen precio especial.</p>
+    <div class="cupones-grid reveal-group">
+      <div class="cupon-card reveal">
+        <div class="numero">#1</div>
+        <div class="descuento">60% OFF</div>
+        <div class="precio-old">$300.000</div>
+        <div class="precio-final">$120.000 ARS</div>
+        <div class="cupo-label">1er cupo</div>
+        <a href="https://wa.me/5491130066284?text=Hola%20Matias%20quiero%20el%20cupo%20%231%20con%2060%25%20descuento%20de%20ModuLearn%20360" class="cupo-cta">Solicitar descuento</a>
+      </div>
+      <div class="cupon-card reveal">
+        <div class="numero">#2</div>
+        <div class="descuento">40% OFF</div>
+        <div class="precio-old">$300.000</div>
+        <div class="precio-final">$180.000 ARS</div>
+        <div class="cupo-label">2do cupo</div>
+        <a href="https://wa.me/5491130066284?text=Hola%20Matias%20quiero%20el%20cupo%20%232%20con%2040%25%20descuento%20de%20ModuLearn%20360" class="cupo-cta">Solicitar descuento</a>
+      </div>
+      <div class="cupon-card reveal">
+        <div class="numero">#3</div>
+        <div class="descuento">20% OFF</div>
+        <div class="precio-old">$300.000</div>
+        <div class="precio-final">$240.000 ARS</div>
+        <div class="cupo-label">3er cupo</div>
+        <a href="https://wa.me/5491130066284?text=Hola%20Matias%20quiero%20el%20cupo%20%233%20con%2020%25%20descuento%20de%20ModuLearn%20360" class="cupo-cta">Solicitar descuento</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2 class="reveal">Dale el empujón final a tu proyecto</h2>
+  <p class="reveal">Agendá tu asesoría gratuita de 30 minutos. Sin compromiso, solo para conocernos y armar la currícula perfecta para vos.</p>
+  <a href="https://wa.me/5491130066284?text=Hola%20Matias%20quiero%20agendar%20mi%20asesoria%20gratuita%20de%20ModuLearn%20360" class="cta-button reveal">Quiero mi asesoría gratis</a>
+</section>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/5491130066284?text=Hola%20Matias%20quiero%20saber%20mas%20sobre%20ModuLearn%20360" class="wa-float" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Modu<span>Learn</span> 360</div>
+  <div class="footer-text">El lado humano de la IA</div>
+  <div class="footer-links">
+    <a href="mailto:Macri.fernandez@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/matias-macri" target="_blank">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Animated counters
+  let counted = false;
+  const statsObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !counted) {
+        counted = true;
+        document.querySelectorAll('.num').forEach(el => {
+          const target = parseInt(el.dataset.target);
+          const duration = 1200;
+          const start = performance.now();
+          const step = (now) => {
+            const elapsed = now - start;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = Math.floor(eased * target);
+            if (progress < 1) requestAnimationFrame(step);
+            else el.textContent = target;
+          };
+          requestAnimationFrame(step);
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  statsObs.observe(document.querySelector('.stats-row'));
+
+  document.querySelectorAll('.curso-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const parent = tab.closest('.curso');
+      parent.querySelectorAll('.curso-tab').forEach(t => t.classList.remove('active'));
+      parent.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      parent.querySelector(`.tab-content[data-tab="${tab.dataset.tab}"]`).classList.add('active');
+    });
+  });
+</script>
 
 </body>
 </html>

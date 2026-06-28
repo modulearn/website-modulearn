@@ -22,7 +22,7 @@ Cercana, Custom, Personalizado, Total custom, Acompañar, Aprendé lo que necesi
 
 ### Dominios a Verificar
 - `modulearn360.com`
-- `modulearn360.com.ar`
+- `modulearn360.com`
 - `modulearn360.net`
 
 ### Redes Sociales a Crear

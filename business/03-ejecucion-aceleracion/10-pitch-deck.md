@@ -99,7 +99,7 @@ Contacto → Asesoría gratuita → Currícula personalizada → Pago → Clases
 | Hito | Estado |
 |---|---|
 | **Curso GCBA** | 160 emprendedores, julio 2026 |
-| **Alianza Maimónides** | Director de carrera amigo personal |
+| **Conexión Maimónides** | Director de carrera amigo personal |
 | **Alianza LaPlumaDiario.com** | Canje: capacitación por difusión |
 | **Comunidad Instagram** | 25k seguidores (@r.e.b.e.b.e) |
 | **Influencers** | @vanesastrauch + @malepichot (alcance millonario) |
@@ -134,7 +134,7 @@ graph LR
 | Project Manager Tech | 8+ años |
 | Web Developer | 12+ años |
 | Docente (desde los 16) | 15+ años |
-| Bachelor Multimedia Technology | Maimónides |
+| Tecnología Multimedial | Maimónides |
 | Idiomas | ES/EN/PT |
 
 > *"Enseñar es lo más hermoso que hay. Compartir el saber y no ser egoísta con eso es fundamental."*

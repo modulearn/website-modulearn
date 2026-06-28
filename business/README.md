@@ -13,9 +13,9 @@
 
 ## Espacio 2: Solución-Validación (Fases 6-8)
 
-| Fase | Archivo | Estado |
-|---|---|---|
-| 6. Business Model Canvas (14 módulos) | `02-solucion-validacion/00-bmc-indice.md` | ✅ Completo |
+| Fase | Archivos | Estado |
+|---|---|---|---|
+| 6. Business Model Canvas (14 módulos) | `02-solucion-validacion/00-bmc-indice.md` + [14 archivos](02-solucion-validacion/) | ✅ Completo |
 | 7. Entrevista de Solución | `02-solucion-validacion/15-entrevista-solucion.md` | ✅ Completo |
 | 8. Experimento MVP | `02-solucion-validacion/16-experimento-mvp.md` | ✅ Completo |
 | **Puerta 2** | Solución validada con escalera de compromiso | ✅ Validado |

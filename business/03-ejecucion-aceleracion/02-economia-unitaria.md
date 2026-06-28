@@ -35,7 +35,7 @@
 |---|---|---|
 | **Cuenta nueva Instagram** (dedicada al proyecto) | Orgánico + difusión cruzada en @r.e.b.e.b.e | Alta |
 | **LinkedIn** (red profesional) | Orgánico | Media |
-| **Alianzas institucionales** (Maimónides, GCBA, LaPlumaDiario) | Referidos + canje | Alta |
+| **Espacios institucionales** (Maimónides, GCBA, LaPlumaDiario) | Referidos + canje | Alta |
 | **Referidos de exalumnos** | Orgánico viral | A futuro |
 
 ## Supuestos Clave

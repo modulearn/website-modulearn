@@ -57,7 +57,7 @@
 
 ### ¿Por qué estoy unicamente calificado?
 
-1. Técnico + Docente — Bachelor en Multimedia + di clases antes + usé Moodle
+1. Técnico + Docente — formado en Tecnología Multimedial en Maimónides + di clases desde los 16 + usé Moodle
 2. PM experimentado — 8+ años liderando equipos
 3. AI actualizado — Ya uso herramientas IA en mi flujo
 4. Conexión institucional — Amigo director de carrera en Maimónides

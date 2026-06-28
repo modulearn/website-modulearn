@@ -6,7 +6,7 @@
 |---|---|---|---|
 | 1 | **Instagram** (@modulearn360 + difusión en @r.e.b.e.b.e) | Orgánico + canje | Tiempo |
 | 2 | **LinkedIn** (red profesional) | Orgánico | Tiempo |
-| 3 | **Alianzas institucionales** (Maimónides, GCBA, LaPlumaDiario) | Canje / Institucional | Cursos a cambio |
+| 3 | **Espacios institucionales** (Maimónides, GCBA, LaPlumaDiario) | Canje / Institucional | Cursos a cambio |
 | 4 | **Influencers** (@vanesastrauch + @malepichot) | Canje (curso completo a sortear) | 1 curso x influencer |
 | 5 | **Radio Furia Bebé** (comunidad 25k seguidores) | Sorteo de curso completo | 1 curso |
 
