@@ -527,16 +527,16 @@
   @media (max-width: 768px) {
     nav { padding: 14px 20px; }
     .hamburger { display: flex; }
-    .nav-links a { display: none; }
+    .nav-links { display: none; }
     .nav-open .nav-links {
-      display: flex; position: fixed; inset: 0; z-index: 1000;
+      display: flex; position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100dvh; z-index: 999;
       flex-direction: column; align-items: center; justify-content: center;
-      gap: 28px; background: var(--bg);
+      gap: 32px; background: var(--bg);
     }
-    .nav-open .nav-links a { display: block; font-size: 1.2rem; }
-    .nav-open .nav-links::before {
-      content: ''; position: fixed; inset: 0; z-index: -1;
-      background: rgba(0,0,0,0.3);
+    .nav-open .nav-links a {
+      display: block; font-size: 1.3rem; color: var(--text);
+      text-decoration: none; font-weight: 500;
     }
     .hero { padding: 90px 20px 30px; min-height: 0; }
     .hero-tagline { font-size: clamp(1.3rem, 5vw, 1.8rem); margin-bottom: 8px; }
