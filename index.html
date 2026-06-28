@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ModuLearn 360 — Clases personalizadas de diseño web con IA</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-638YL26JQ0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-638YL26JQ0');
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -1070,6 +1077,43 @@
   document.querySelector('.nav-logo')?.addEventListener('click', () => {
     document.querySelector('nav').classList.remove('nav-open');
     document.body.style.overflow = '';
+  });
+
+  // GA4 Tracking
+  function track(event, params = {}) {
+    if (typeof gtag !== 'undefined') gtag('event', event, params);
+  }
+
+  // Scroll → view_seccion
+  const trackObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        track('view_seccion', { seccion: entry.target.id || entry.target.className });
+        trackObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('section[id]').forEach(s => trackObs.observe(s));
+
+  // Clicks
+  document.querySelector('.hero-cta')?.addEventListener('click', () => track('click_cta_hero'));
+  document.querySelector('.cta-section .cta-button')?.addEventListener('click', () => track('click_cta_footer'));
+  document.querySelector('.wa-float')?.addEventListener('click', () => track('click_whatsapp_float'));
+  document.querySelectorAll('.cupo-cta').forEach(el => {
+    el.addEventListener('click', () => {
+      const cupo = el.closest('.cupon-card')?.querySelector('.numero')?.textContent || 'desconocido';
+      track('click_cupon', { cupon: cupo });
+    });
+  });
+  document.querySelectorAll('.hero-social a').forEach(el => {
+    el.addEventListener('click', () => {
+      const red = el.getAttribute('aria-label') || 'social';
+      track('click_social', { red });
+    });
+  });
+  document.querySelector('.nav-logo')?.addEventListener('click', () => track('click_logo'));
+  document.querySelector('.contacto-form')?.addEventListener('submit', () => {
+    setTimeout(() => track('submit_contacto'), 300);
   });
 
 </script>
