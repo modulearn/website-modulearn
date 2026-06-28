@@ -15,6 +15,7 @@
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
+  section[id] { scroll-margin-top: 80px; }
   body {
     font-family: 'Inter', sans-serif;
     color: var(--text);
@@ -42,9 +43,19 @@
   .nav-links { display: flex; gap: 32px; align-items: center; }
   .nav-links a {
     font-size: 0.85rem; color: var(--text-light);
-    text-decoration: none; transition: color 0.2s; font-weight: 400;
+    text-decoration: none; font-weight: 400;
+    position: relative; padding-bottom: 4px; overflow: hidden;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: 0; left: -100%;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    transition: left 0.4s ease;
   }
   .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { left: 100%; }
+  .nav-links a.active { color: var(--accent); }
+  .nav-links a.active::after { left: 0; }
   .nav-cta {
     background: var(--accent); color: white !important;
     padding: 10px 24px; font-weight: 600; font-size: 0.8rem !important;
@@ -78,18 +89,7 @@
     padding: 110px 24px 50px;
     position: relative;
     background: linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 100%);
-    overflow: hidden;
   }
-  .hero-video {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; z-index: 0; opacity: 0.25;
-    pointer-events: none;
-  }
-  .hero-overlay {
-    position: absolute; inset: 0; z-index: 1;
-    background: linear-gradient(180deg, rgba(20,18,16,0.7) 0%, rgba(20,18,16,0.3) 50%, rgba(20,18,16,0.8) 100%);
-  }
-  .hero > *:not(.hero-video):not(.hero-overlay) { position: relative; z-index: 2; }
   .hero-tagline {
     font-family: 'Playfair Display', serif;
     font-size: clamp(1.8rem, 4vw, 2.4rem);
@@ -379,15 +379,17 @@
   .cupones { background: var(--bg-warm); text-align: center; }
   .cupones .section-desc { margin: 0 auto 40px; }
   .cupones-grid {
-    display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+    display: flex; gap: 2px; justify-content: center; flex-wrap: wrap;
+    background: rgba(44,36,32,0.06); padding: 2px;
+    max-width: 720px; margin: 0 auto;
   }
   .cupon-card {
-    background: var(--bg-alt); padding: 32px 24px; width: 220px;
-    border: 1px solid rgba(44,36,32,0.06);
-    position: relative; overflow: hidden;
-    transition: transform 0.2s; z-index: 0;
+    background: var(--bg-alt); padding: 28px 24px 24px;
+    min-width: 180px; flex: 1; text-align: center;
+    position: relative; overflow: hidden; transition: all 0.3s;
+    display: flex; flex-direction: column; align-items: center;
   }
-  .cupon-card:hover { transform: translateY(-4px); }
+  .cupon-card:hover { background: var(--bg); }
   .cupon-card::after {
     content: ''; position: absolute; bottom: 0; left: -100%;
     width: 100%; height: 3px;
@@ -399,31 +401,39 @@
   .cupon-card:nth-child(3)::after { animation-delay: 1.2s; }
   .cupon-card .numero {
     font-family: 'Playfair Display', serif;
-    font-size: 2rem; color: var(--accent);
+    font-size: 0.9rem; color: var(--text-muted);
+    letter-spacing: 4px; text-transform: uppercase; margin-bottom: 16px;
   }
-  .cupon-card .descuento {
-    font-size: 1.6rem; font-weight: 700;
-    margin: 8px 0; color: var(--text);
+  .cupon-card .precio-old {
+    font-size: 0.8rem; color: var(--text-muted); text-decoration: line-through;
+    order: 3; margin-top: 4px;
   }
-  .cupon-card .precio-old { font-size: 0.85rem; color: var(--text-muted); text-decoration: line-through; }
   .cupon-card .precio-final {
-    font-size: 1.15rem; font-weight: 600;
-    color: var(--text); margin-top: 8px;
+    font-size: 1.1rem; font-weight: 600; color: var(--text);
+    order: 4; margin-top: 4px;
   }
   .cupon-card .cupo-label {
-    font-size: 0.7rem; color: var(--text-muted);
+    font-size: 0.65rem; color: var(--text-muted);
     letter-spacing: 2px; text-transform: uppercase;
-    margin-top: 12px; padding-top: 12px;
-    border-top: 1px solid rgba(44,36,32,0.06);
+    order: 5; margin-top: 16px; padding-top: 12px;
+    border-top: 1px solid rgba(44,36,32,0.06); width: 100%;
   }
   .cupon-card .cupo-cta {
-    display: inline-block; margin-top: 14px;
-    background: var(--accent); color: white;
-    padding: 10px 20px; font-size: 0.72rem; font-weight: 600;
+    order: 6; margin-top: 12px;
+    background: none; color: var(--accent);
+    padding: 8px 0; font-size: 0.72rem; font-weight: 600;
     letter-spacing: 1px; text-transform: uppercase;
-    text-decoration: none; transition: all 0.3s;
+    text-decoration: none; border-bottom: 1px solid transparent;
+    transition: all 0.3s;
   }
-  .cupon-card .cupo-cta:hover { background: var(--accent-dark); transform: scale(1.06); }
+  .cupon-card .cupo-cta:hover { border-bottom-color: var(--accent); }
+  .cupon-card .desc-large {
+    font-size: 2.8rem; font-weight: 700; line-height: 1;
+    order: 2; margin-bottom: 12px;
+  }
+  .cupon-card:first-child .desc-large { color: var(--accent); }
+  .cupon-card:nth-child(2) .desc-large { color: var(--gold); }
+  .cupon-card:nth-child(3) .desc-large { color: var(--text-muted); }
 
   /* WHATSAPP FLOAT */
   .wa-float {
@@ -520,27 +530,37 @@
 
   /* CONTACTO */
   .contacto-section {
-    background: var(--bg-dark); text-align: center;
+    background: var(--bg-alt); text-align: center; padding: 80px 24px;
   }
-  .contacto-section h2 { margin-bottom: 40px; }
+  .contacto-section .section-desc { margin: 0 auto 48px; max-width: 500px; }
   .contacto-form {
-    max-width: 500px; margin: 0 auto;
-    display: flex; flex-direction: column; gap: 16px;
+    max-width: 480px; margin: 0 auto;
+    display: flex; flex-direction: column; gap: 0;
   }
-  .contacto-form .campo { margin: 0; }
+  .contacto-form .campo { margin: 0 0 8px; }
   .contacto-form input,
   .contacto-form textarea {
-    width: 100%; padding: 14px 18px; border: none; border-radius: 8px;
-    background: rgba(255,255,255,0.07); color: white;
-    font: inherit; font-size: 0.95rem; transition: background 0.3s;
+    width: 100%; padding: 16px 20px; border: none;
+    border-bottom: 1px solid rgba(44,36,32,0.08);
+    background: var(--bg); color: var(--text);
+    font: inherit; font-size: 0.95rem; transition: all 0.3s;
     box-sizing: border-box;
   }
   .contacto-form input:focus,
   .contacto-form textarea:focus {
-    outline: none; background: rgba(255,255,255,0.12);
+    outline: none; border-bottom-color: var(--accent);
+    background: var(--bg-alt);
   }
-  .contacto-form textarea { resize: vertical; }
-  .contacto-form .cta-button { align-self: center; margin-top: 8px; }
+  .contacto-form textarea { resize: vertical; border-bottom: 1px solid rgba(44,36,32,0.08); }
+  .contacto-form .cta-button {
+    align-self: stretch; margin-top: 24px;
+    background: var(--accent); color: white; border: none;
+    padding: 16px 48px; border-radius: 6px;
+    font-size: 0.9rem; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .contacto-form .cta-button:hover { background: var(--accent-dark); transform: translateY(-2px); }
 </style>
 </head>
 <body>
@@ -560,10 +580,6 @@
 
 <!-- HERO -->
 <section class="hero reveal-group" id="hero">
-  <video class="hero-video" autoplay muted loop playsinline poster>
-    <source src="images/hero-bg.mp4" type="video/mp4">
-  </video>
-  <div class="hero-overlay"></div>
   <p class="hero-tagline reveal">El lado humano de la IA</p>
   <h1 class="hero-title reveal">Diseño web con IA,<br>en vivo y a tu ritmo</h1>
   <p class="hero-subtitle reveal">Clases individuales con un profe real. Armamos el curso juntos. Al finalizar, tu sitio web funcionando en línea.</p>
@@ -824,31 +840,31 @@
   <div class="container">
     <p class="section-label reveal">Lanzamiento</p>
     <h2 class="section-title reveal">Cupos con descuento</h2>
-    <p class="section-desc reveal">Los primeros 3 alumnos obtienen precio especial.</p>
+    <p class="section-desc reveal">Los primeros 3 alumnos que compren el curso obtienen precio especial.</p>
     <div class="cupones-grid reveal-group">
       <div class="cupon-card reveal">
-        <div class="numero">#1</div>
-        <div class="descuento">60% OFF</div>
+        <div class="numero">cupo #1</div>
+        <div class="desc-large">60%</div>
         <div class="precio-old">$300.000</div>
         <div class="precio-final">$120.000 ARS</div>
-        <div class="cupo-label">1er cupo</div>
-        <a href="https://wa.me/5491130066284?text=Hola%20Matias%20quiero%20el%20cupo%20%231%20con%2060%25%20descuento%20de%20ModuLearn%20360" class="cupo-cta">Solicitar descuento</a>
+        <div class="cupo-label">Primer cupo</div>
+        <a href="https://wa.me/5491130066284?text=Hola%20Matias%20quiero%20el%20cupo%20%231%20con%2060%25%20descuento%20de%20ModuLearn%20360" class="cupo-cta">Solicitar</a>
       </div>
       <div class="cupon-card reveal">
-        <div class="numero">#2</div>
-        <div class="descuento">40% OFF</div>
+        <div class="numero">cupo #2</div>
+        <div class="desc-large">40%</div>
         <div class="precio-old">$300.000</div>
         <div class="precio-final">$180.000 ARS</div>
-        <div class="cupo-label">2do cupo</div>
-        <a href="https://wa.me/5491130066284?text=Hola%20Matias%20quiero%20el%20cupo%20%232%20con%2040%25%20descuento%20de%20ModuLearn%20360" class="cupo-cta">Solicitar descuento</a>
+        <div class="cupo-label">Segundo cupo</div>
+        <a href="https://wa.me/5491130066284?text=Hola%20Matias%20quiero%20el%20cupo%20%232%20con%2040%25%20descuento%20de%20ModuLearn%20360" class="cupo-cta">Solicitar</a>
       </div>
       <div class="cupon-card reveal">
-        <div class="numero">#3</div>
-        <div class="descuento">20% OFF</div>
+        <div class="numero">cupo #3</div>
+        <div class="desc-large">20%</div>
         <div class="precio-old">$300.000</div>
         <div class="precio-final">$240.000 ARS</div>
-        <div class="cupo-label">3er cupo</div>
-        <a href="https://wa.me/5491130066284?text=Hola%20Matias%20quiero%20el%20cupo%20%233%20con%2020%25%20descuento%20de%20ModuLearn%20360" class="cupo-cta">Solicitar descuento</a>
+        <div class="cupo-label">Tercer cupo</div>
+        <a href="https://wa.me/5491130066284?text=Hola%20Matias%20quiero%20el%20cupo%20%233%20con%2020%25%20descuento%20de%20ModuLearn%20360" class="cupo-cta">Solicitar</a>
       </div>
     </div>
   </div>
@@ -863,19 +879,25 @@
 
 <!-- CONTACTO -->
 <section class="contacto-section" id="contacto">
-  <h2 class="reveal">También podés escribirme por acá</h2>
-  <form class="contacto-form reveal" name="contacto" netlify action="#">
-    <div class="campo">
-      <input type="text" name="nombre" placeholder="Tu nombre" required>
+  <div class="container">
+    <div class="reveal-group">
+      <p class="section-label reveal">Contacto</p>
+      <h2 class="section-title reveal">Escribime</h2>
+      <p class="section-desc reveal">Si preferís dejar tus datos y te respondo por mail, completá el formulario:</p>
     </div>
-    <div class="campo">
-      <input type="email" name="email" placeholder="Tu email" required>
-    </div>
-    <div class="campo">
-      <textarea name="mensaje" rows="4" placeholder="¿En qué puedo ayudarte?" required></textarea>
-    </div>
-    <button type="submit" class="cta-button">Enviar mensaje</button>
-  </form>
+    <form class="contacto-form reveal" name="contacto" netlify action="#">
+      <div class="campo">
+        <input type="text" name="nombre" placeholder="Tu nombre" required>
+      </div>
+      <div class="campo">
+        <input type="email" name="email" placeholder="Tu email" required>
+      </div>
+      <div class="campo">
+        <textarea name="mensaje" rows="4" placeholder="¿En qué puedo ayudarte?" required></textarea>
+      </div>
+      <button type="submit" class="cta-button">Enviar mensaje</button>
+    </form>
+  </div>
 </section>
 
 <!-- WHATSAPP FLOAT -->
@@ -937,6 +959,36 @@
       parent.querySelector(`.tab-content[data-tab="${tab.dataset.tab}"]`).classList.add('active');
     });
   });
+
+  // Scroll spy – active nav link
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const sections = [];
+  navLinks.forEach(a => {
+    const id = a.getAttribute('href')?.slice(1);
+    if (id) {
+      const el = document.getElementById(id);
+      if (el) sections.push(el);
+    }
+  });
+  const spyObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove('active'));
+        const link = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3, rootMargin: '-80px 0px 0px 0px' });
+  sections.forEach(s => spyObs.observe(s));
+
+  // Click nav link → active + smooth
+  navLinks.forEach(a => {
+    a.addEventListener('click', () => {
+      navLinks.forEach(l => l.classList.remove('active'));
+      a.classList.add('active');
+    });
+  });
+
 </script>
 
 </body>
