@@ -1060,6 +1060,7 @@
       <p class="section-desc reveal">Si preferís dejar tus datos y te respondo por mail, completá el formulario:</p>
     </div>
     <form class="contacto-form reveal" name="contacto" netlify netlify-honeypot="bot-field" data-netlify-recaptcha="true" action="#">
+      <input type="hidden" name="form-name" value="contacto">
       <p hidden><label>No completar este campo: <input name="bot-field"></label></p>
       <div class="campo">
         <input type="text" name="nombre" placeholder="Tu nombre" required>
@@ -1228,7 +1229,9 @@
       msgErr.hidden = true;
       try {
         const data = new FormData(contactoForm);
-        data.append('form-name', 'contacto');
+        data.delete('g-recaptcha-response');
+        const rcVal = document.getElementById('g-recaptcha-response')?.value || '';
+        if (rcVal) data.append('g-recaptcha-response', rcVal);
         const res = await fetch('/', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
