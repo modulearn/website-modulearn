@@ -1,0 +1,44 @@
+# ModuLearn 360
+
+> Academia online argentina de diseño web con inteligencia artificial para emprendedores. Clases individuales en vivo, sin conocimientos previos, con un proyecto real: el alumno termina con su sitio web funcionando en línea.
+
+ModuLearn 360 dicta cursos personalizados de creación de sitios web usando herramientas de IA. Las clases son individuales, en vivo (2 a 3 horas cada una), y la currícula se adapta al proyecto de cada alumno mediante una asesoría gratuita previa de 30 minutos.
+
+## Profesor
+
+- **Matías Macri**: Líder de proyectos digitales con más de 8 años liderando proyectos de software en empresas globales. Formación en Tecnología Multimedial (Universidad Maimónides), estudios en Universidad de Palermo y UTN. Más de 300 alumnos formados. Dicta clases en español, inglés y portugués.
+- LinkedIn: https://www.linkedin.com/in/matias-macri
+
+## Curso base: Diseño Web con IA
+
+4 clases en vivo e individuales de 2 a 3 horas. Sin conocimientos previos requeridos.
+
+- **Clase 1 — IA y primeros pasos**: qué es la IA aplicada al desarrollo web, instalación de herramientas, primer archivo, cómo una idea se traduce a código.
+- **Clase 2 — Investigación, estructura y contenido**: investigación de mercado con IA, mapa de navegación, generación de textos, redacción UX, ingeniería de prompts, Canva.
+- **Clase 3 — Desarrollo y componentes**: generación del sitio completo con IA, formulario de contacto, galería, botón de WhatsApp, páginas internas.
+- **Clase 4 — Optimización y publicación**: SEO, accesibilidad web (WCAG), datos estructurados, publicación en Netlify con dominio propio.
+
+## Curso avanzado (módulos a demanda)
+
+Módulos que se suman al curso base según las necesidades del emprendimiento:
+
+- Bots / chatbots para atención y ventas por web o WhatsApp
+- Sitio autoadministrable (actualizar contenido sin código)
+- Integración de pasarelas de pago (Mercado Pago)
+- Agentes de IA avanzados
+
+## Precio y modalidad
+
+- Curso base: desde $200.000 ARS (4 clases individuales).
+- Curso avanzado: presupuesto según módulos elegidos.
+- Pago por transferencia o Mercado Pago antes de la clase 1.
+- Currícula personalizable en asesoría gratuita de 30 minutos, sin compromiso.
+
+## Herramientas del curso
+
+OpenCode + BigPickle, Gemini / DeepSeek, Git + GitHub, Netlify, Canva / Photopea, bots de WhatsApp, Mercado Pago.
+
+## Contacto
+
+- WhatsApp: https://wa.me/5491130066284
+- Asesoría gratuita: 30 minutos por videollamada o WhatsApp.
