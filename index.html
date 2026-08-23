@@ -652,11 +652,6 @@
     transition: background 0.3s, transform 0.2s;
   }
   .contacto-form .cta-button:hover { background: var(--accent-dark); transform: translateY(-2px); }
-  .contacto-form .cta-button:disabled { opacity: 0.6; cursor: wait; transform: none; }
-  .contacto-form .recaptcha-slot { margin-top: 20px; display: flex; justify-content: center; }
-  .contacto-form .form-msg { margin-top: 16px; font-size: 0.9rem; font-weight: 600; }
-  .contacto-form .form-msg.ok { color: #3a7d44; }
-  .contacto-form .form-msg.error { color: #b3402e; }
 </style>
 <script type="application/ld+json">
 {
@@ -1058,7 +1053,7 @@
       <h2 class="section-title reveal">Escribime</h2>
       <p class="section-desc reveal">Si preferís dejar tus datos y te respondo por mail, completá el formulario:</p>
     </div>
-    <form class="contacto-form reveal" name="contacto" method="POST" netlify netlify-honeypot="bot-field" data-netlify-recaptcha="true" action="#">
+    <form class="contacto-form reveal" name="contacto" method="POST" netlify netlify-honeypot="bot-field" action="/gracias.html">
       <input type="hidden" name="form-name" value="contacto">
       <p hidden><label>No completar este campo: <input name="bot-field"></label></p>
       <div class="campo">
@@ -1070,10 +1065,7 @@
       <div class="campo">
         <textarea name="mensaje" rows="4" placeholder="¿En qué puedo ayudarte?" required></textarea>
       </div>
-      <div class="recaptcha-slot"><div data-netlify-recaptcha="true"></div></div>
       <button type="submit" class="cta-button">Enviar mensaje</button>
-      <p class="form-msg ok" hidden>¡Mensaje enviado! Te respondo a la brevedad. Si es urgente, escribime por WhatsApp.</p>
-      <p class="form-msg error" hidden>Hubo un problema al enviar. Probá de nuevo o escribime directo por WhatsApp.</p>
     </form>
   </div>
 </section>
@@ -1217,37 +1209,8 @@
   document.querySelector('.nav-logo')?.addEventListener('click', () => track('click_logo'));
   const contactoForm = document.querySelector('.contacto-form');
   if (contactoForm) {
-    contactoForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = contactoForm.querySelector('button[type="submit"]');
-      const msgOk = contactoForm.querySelector('.form-msg.ok');
-      const msgErr = contactoForm.querySelector('.form-msg.error');
-      btn.disabled = true;
-      btn.textContent = 'Enviando...';
-      msgOk.hidden = true;
-      msgErr.hidden = true;
-      try {
-        const data = new FormData(contactoForm);
-        data.delete('g-recaptcha-response');
-        const rcVal = document.getElementById('g-recaptcha-response')?.value || '';
-        if (rcVal) data.append('g-recaptcha-response', rcVal);
-        if (!rcVal) throw new Error('captcha incompleto');
-        const res = await fetch('/', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams(data).toString()
-        });
-        if (!res.ok) throw new Error('envio fallido');
-        contactoForm.reset();
-        if (typeof grecaptcha !== 'undefined') grecaptcha.reset();
-        msgOk.hidden = false;
-        track('submit_contacto');
-      } catch {
-        msgErr.hidden = false;
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Enviar mensaje';
-      }
+    contactoForm.addEventListener('submit', () => {
+      track('submit_contacto');
     });
   }
 
