@@ -823,19 +823,26 @@
 /* --- Nuevos estilos visuales (solo agregados, nada borrado) --- */
 
 /* --- 1. Tarjetas con más profundidad --- */
-.filosofia-card,
 .curso-card,
 .metodo-step,
 .testimonio-card {
   border-radius: 12px;
   transition: transform 0.3s, box-shadow 0.3s;
 }
-.filosofia-card:hover,
+/* Filosofía: sin radio (fondo gris), hover original */
+.filosofia-card {
+  transition: background 0.2s;
+}
+/* --- 2. Hover horizontal en lugar de vertical --- */
 .curso-card:hover,
 .metodo-step:hover,
 .testimonio-card:hover {
-  transform: translateY(-4px);
+  transform: translateX(15px);
   box-shadow: 0 12px 30px rgba(44,36,32,0.15);
+}
+/* Filosofía: hover solo background (sin transform) */
+.filosofia-card:hover {
+  background: var(--surface-2);
 }
 /* --- 2. Títulos con más personalidad --- */
 .section-title {
