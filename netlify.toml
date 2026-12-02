@@ -1,0 +1,8 @@
+[build]
+  # No framework - static HTML
+  publish = "."
+  functions = "functions"
+
+[form]
+  # Enable form detection and submission handling
+  contact-name = "nombre"
