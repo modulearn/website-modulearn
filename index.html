@@ -794,10 +794,13 @@
   .curso-card-desc, .curso-card-tagline, .curso-formato-list li, .faq-a, .bio { max-width: 68ch; }
 
   /* --- Hairline + sombra contenida (no pesado) --- */
-  .filosofia-card, .curso-card, .metodo-step, .testimonio-card {
-    border: 1px solid var(--line);
-    box-shadow: 0 1px 2px rgba(44,36,32,0.04);
+  .filosofia-card {
+    background: var(--bg-alt); padding: 48px 36px;
+    transition: background 0.2s;
+    border: none;              /* quita el border de los 4 lados */
+    box-shadow: none;          /* quita la sombra suave */
   }
+  .filosofia-card:hover { background: var(--bg-warm); }
   .filosofia-grid { gap: 1px; background: var(--line); }
   .curso-card { border-top: 1px solid var(--line); }
   .curso-formato { border: 1px solid var(--line); border-left: 3px solid var(--brand); }
