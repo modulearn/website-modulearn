@@ -863,6 +863,7 @@
 .curso-card-block-title,
 .curso-formato-title {
   color: var(--brand);
+}
 /* --- 4. Hero con fondo cálido --- */
 .hero {
   background: linear-gradient(135deg, var(--bg-alt) 0%, var(--bg-warm) 100%);
@@ -877,6 +878,117 @@
 .cta-button:hover {
   transform: scale(1.05);
   box-shadow: 0 4px 12px rgba(200, 101, 58, 0.4);
+}
+
+/* ===== MODAL TYPEFORM (diagnóstico) ===== */
+.tf-modal {
+  position: fixed; inset: 0; z-index: 1100;
+  display: none; align-items: center; justify-content: center;
+  padding: 24px;
+  background: rgba(44, 36, 32, 0.72);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.tf-modal.abierto { display: flex; }
+.tf-modal.visible { opacity: 1; }
+
+.tf-dialog {
+  position: relative;
+  width: min(680px, 100%);
+  height: min(860px, 92vh);
+  display: flex; flex-direction: column;
+  background: var(--surface);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+  transform: translateY(14px) scale(0.985);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tf-modal.visible .tf-dialog { transform: none; }
+
+.tf-head {
+  flex: 0 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 16px 18px 16px 22px;
+  background: var(--brand); color: #fff;
+}
+.tf-head-label {
+  margin: 0 0 2px;
+  font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
+  opacity: 0.8;
+}
+.tf-head h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; font-weight: 600; line-height: 1.2;
+}
+.tf-close {
+  flex: 0 0 auto;
+  width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  border: none; border-radius: 50%; cursor: pointer;
+  background: rgba(255, 255, 255, 0.18); color: #fff;
+  font-size: 20px; line-height: 1;
+  transition: background 0.2s;
+}
+.tf-close:hover { background: rgba(255, 255, 255, 0.32); }
+.tf-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.tf-body {
+  position: relative;
+  flex: 1 1 auto;
+  background: var(--bg);
+}
+.tf-body::before {
+  content: "Cargando formulario…";
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem; letter-spacing: 0.06em; color: var(--ink-3);
+}
+.tf-body iframe {
+  position: relative; z-index: 1;
+  display: block; width: 100%; height: 100%;
+  border: 0; background: var(--surface);
+}
+
+.tf-foot {
+  flex: 0 0 auto;
+  padding: 11px 20px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  text-align: center;
+  font-size: 0.78rem; color: var(--ink-2);
+}
+.tf-foot a { color: var(--brand); font-weight: 600; text-decoration: none; }
+.tf-foot a:hover { text-decoration: underline; }
+
+body.tf-abierto { overflow: hidden; }
+
+/* Disparadores del modal */
+.tf-trigger {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 0; border: none; background: none; cursor: pointer;
+  font-family: inherit; font-size: 0.9rem; font-weight: 600;
+  color: var(--brand);
+  text-decoration: underline; text-underline-offset: 3px;
+  transition: color 0.2s;
+}
+.tf-trigger:hover { color: var(--brand-dark); }
+.contacto-alt { margin-top: 16px; font-size: 0.9rem; color: var(--ink-2); }
+.cta-alt { margin-top: 20px; font-size: 0.9rem; color: rgba(255, 255, 255, 0.9); }
+.cta-alt .tf-trigger { color: #fff; text-decoration-color: rgba(255, 255, 255, 0.5); }
+.cta-alt .tf-trigger:hover { color: #fff; text-decoration-color: #fff; }
+
+@media (max-width: 640px) {
+  .tf-modal { padding: 0; }
+  .tf-dialog {
+    width: 100%; height: 100dvh; max-height: 100dvh;
+    border-radius: 0;
+    transform: none;
+  }
+  .tf-head { padding: 12px 14px; }
+  .tf-head h3 { font-size: 1.02rem; }
+  .tf-head-label { display: none; }
 }
 
 </style>
@@ -1350,6 +1462,7 @@
   <h2 class="reveal">Llevá tu emprendimiento al siguiente nivel con IA</h2>
   <p class="reveal">Agendá tu asesoría gratuita de 30 min. Definamos juntos el curso perfecto para tu emprendimiento: sitios web, productos digitales o profesionalización. 100% a distancia y a tu medida.</p>
   <a href="https://wa.me/5491130066284?text=Hola%20Matias%20quiero%20agendar%20mi%20asesoria%20gratuita%20de%20ModuLearn%20360" class="cta-button reveal">Quiero mi asesoría gratis</a>
+  <p class="cta-alt reveal">¿Tenés un proyecto en mente? <button type="button" class="tf-trigger" data-tf-open>Hacé el diagnóstico completo</button></p>
 </section>
 
 <!-- CONTACTO -->
@@ -1374,6 +1487,7 @@
       </div>
       <button type="submit" class="cta-button">Enviar mensaje</button>
     </form>
+    <p class="contacto-alt">¿Querés contarnos más sobre tu proyecto? <button type="button" class="tf-trigger" data-tf-open>Completá el diagnóstico completo →</button></p>
   </div>
 </section>
 
@@ -1643,6 +1757,96 @@
       localStorage.setItem('toasto-cerrado', '1');
       // Eliminar del DOM tras la transición
       setTimeout(function () { toasto.remove(); }, 450);
+    });
+  })();
+</script>
+
+<!-- MODAL: Diagnóstico Typeform -->
+<div class="tf-modal" id="tf-modal" role="dialog" aria-modal="true" aria-labelledby="tf-title" aria-hidden="true">
+  <div class="tf-dialog">
+    <div class="tf-head">
+      <div>
+        <p class="tf-head-label">ModuLearn 360</p>
+        <h3 id="tf-title">Diagnóstico de tu proyecto con IA</h3>
+      </div>
+      <button type="button" class="tf-close" data-tf-close aria-label="Cerrar formulario">&times;</button>
+    </div>
+    <div class="tf-body">
+      <iframe
+        title="Diagnóstico de proyecto con IA"
+        data-tf-src="https://form.typeform.com/to/SN32V6P3"
+        allow="camera; microphone; autoplay; clipboard-write; encrypted-media; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        loading="lazy"></iframe>
+    </div>
+    <div class="tf-foot">
+      Al enviar, te escribo por WhatsApp en menos de 24 h.
+      <a href="https://wa.me/5491130066284?text=Hola%20Matias%20quiero%20agendar%20mi%20asesoria%20gratuita%20para%20definir%20mi%20curso%20de%20IA" target="_blank" rel="noopener">Prefiero escribir por WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var modal = document.getElementById('tf-modal');
+    if (!modal) return;
+    var dialog = modal.querySelector('.tf-dialog');
+    var iframe = modal.querySelector('iframe');
+    var closeBtn = modal.querySelector('.tf-close');
+    var openers = document.querySelectorAll('[data-tf-open]');
+    var lastFocused = null;
+
+    function cargarFormulario() {
+      if (iframe && !iframe.getAttribute('src')) {
+        iframe.setAttribute('src', iframe.getAttribute('data-tf-src'));
+      }
+    }
+
+    function abrir() {
+      lastFocused = document.activeElement;
+      cargarFormulario();
+      modal.classList.add('abierto');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('tf-abierto');
+      requestAnimationFrame(function () { modal.classList.add('visible'); });
+      setTimeout(function () { closeBtn.focus(); }, 80);
+      if (typeof track === 'function') track('open_typeform');
+    }
+
+    function cerrar() {
+      modal.classList.remove('visible');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('tf-abierto');
+      setTimeout(function () { modal.classList.remove('abierto'); }, 240);
+      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+    }
+
+    openers.forEach(function (btn) {
+      btn.addEventListener('click', abrir);
+    });
+
+    closeBtn.addEventListener('click', cerrar);
+
+    modal.addEventListener('click', function (e) {
+      if (!dialog.contains(e.target)) cerrar();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('abierto')) cerrar();
+    });
+
+    // Foco contenido dentro del modal mientras está abierto
+    modal.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var focusables = modal.querySelectorAll('button, [href], iframe, input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault(); first.focus();
+      }
     });
   })();
 </script>
