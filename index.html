@@ -18,7 +18,9 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="ModuLearn 360 — Cursos de IA para Emprendedores">
   <meta name="twitter:description" content="Cursos de IA individuales a tu medida: creá sitios web, productos digitales o profesionalizá tu web. Clases en vivo, 100% a distancia. Sin conocimientos previos.">
-  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <link rel="icon" href="images/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-638YL26JQ0"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -80,14 +82,9 @@
     backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(44,36,32,0.06);
   }
-  .nav-logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.3rem; font-weight: 600;
-    color: var(--text);
-    letter-spacing: 0.5px; text-decoration: none;
-  }
-  .nav-logo span { color: var(--accent); }
-  .nav-logo:hover { color: var(--text); }
+  .nav-logo { display: flex; align-items: center; text-decoration: none; }
+  .nav-logo img { display: block; height: 32px; width: auto; transition: opacity 0.2s; }
+  .nav-logo:hover img { opacity: 0.8; }
   .nav-links { display: flex; gap: 32px; align-items: center; }
   .nav-links a {
     font-size: 0.85rem; color: var(--text-light);
@@ -635,11 +632,7 @@
     flex-wrap: wrap; gap: 16px;
     background: var(--text); color: rgba(255,255,255,0.45);
   }
-  .footer-logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 1rem; color: rgba(255,255,255,0.8);
-  }
-  .footer-logo span { color: var(--gold); }
+  .footer-logo img { display: block; width: auto; height: 28px; opacity: 0.92; }
   .footer-text { font-size: 0.8rem; }
   .footer-links { display: flex; gap: 20px; }
   .footer-links a {
@@ -684,6 +677,7 @@
   }
   @media (max-width: 768px) {
     nav { padding: 14px 20px; }
+    .nav-logo img { height: 26px; }
     .hamburger { display: flex; }
     .nav-links {
       position: fixed; top: 0; left: 0; width: 100vw; height: 100dvh; z-index: 999;
@@ -911,6 +905,7 @@
       "provider": {
         "@type": "EducationalOrganization",
         "name": "ModuLearn 360",
+        "logo": "https://tourmaline-meringue-0d8637.netlify.app/images/icon-512.png",
         "areaServed": "AR"
       },
       "offers": {
@@ -940,7 +935,9 @@
 
 <!-- NAV -->
 <nav>
-  <a href="#hero" class="nav-logo">Modu<span>Learn</span> 360</a>
+  <a href="#hero" class="nav-logo" aria-label="ModuLearn 360 — Inicio">
+    <img src="images/isologo-modulearn.svg" alt="ModuLearn 360" width="239" height="32">
+  </a>
   <div class="nav-links">
     <a href="#filosofia">Filosofía</a>
     <a href="#about">Quién soy</a>
@@ -1387,7 +1384,7 @@
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo">Modu<span>Learn</span> 360</div>
+  <div class="footer-logo"><img src="images/isologo-modulearn-blanco.svg" alt="ModuLearn 360" width="209" height="28"></div>
   <div class="footer-text">El lado humano de la IA</div>
   <div class="footer-links">
     <a href="mailto:Macri.fernandez@gmail.com">Email</a>
