@@ -975,6 +975,23 @@ body.tf-abierto { overflow: hidden; }
 }
 .tf-trigger:hover { color: var(--brand-dark); }
 .contacto-alt { margin-top: 16px; font-size: 0.9rem; color: var(--ink-2); }
+
+/* CTA llamativo que abre el modal (reemplaza el formulario embebido) */
+.contacto-cta-wrap { max-width: 480px; margin: 0 auto; }
+.contacto-cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%;
+  padding: 18px 40px; border: none; border-radius: 8px; cursor: pointer;
+  font-family: inherit; font-size: 1rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;
+  background: var(--brand); color: #fff;
+  box-shadow: 0 8px 22px rgba(200, 101, 58, 0.32);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.contacto-cta:hover { background: var(--brand-dark); transform: translateY(-2px) scale(1.02); box-shadow: 0 12px 30px rgba(200, 101, 58, 0.45); }
+.contacto-cta:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+.contacto-cta .arrow { display: inline-block; transition: transform 0.25s ease; }
+.contacto-cta:hover .arrow { transform: translateX(5px); }
+.contacto-cta-hint { margin: 12px 0 0; font-size: 0.82rem; letter-spacing: 0.03em; color: var(--ink-3); }
 .cta-alt { margin-top: 20px; font-size: 0.9rem; color: rgba(255, 255, 255, 0.9); }
 .cta-alt .tf-trigger { color: #fff; text-decoration-color: rgba(255, 255, 255, 0.5); }
 .cta-alt .tf-trigger:hover { color: #fff; text-decoration-color: #fff; }
@@ -1473,20 +1490,13 @@ body.tf-abierto { overflow: hidden; }
       <h2 class="section-title">Escribime</h2>
       <p class="section-desc">Si preferís dejar tus datos y te respondo por mail, completá el formulario:</p>
     </div>
-    <form class="contacto-form" name="contacto" method="POST" netlify netlify-honeypot="bot-field" action="/gracias.html">
-      <input type="hidden" name="form-name" value="contacto">
-      <p hidden><label>No completar este campo: <input name="bot-field"></label></p>
-      <div class="campo">
-        <input type="text" name="nombre" placeholder="Tu nombre" required>
-      </div>
-      <div class="campo">
-        <input type="email" name="email" placeholder="Tu email" required>
-      </div>
-      <div class="campo">
-        <textarea name="mensaje" rows="4" placeholder="¿En qué puedo ayudarte?" required></textarea>
-      </div>
-      <button type="submit" class="cta-button">Enviar mensaje</button>
-    </form>
+    <!-- CTA llamativo que abre el modal Typeform (reemplaza el formulario con inputs) -->
+    <div class="contacto-cta-wrap">
+      <button type="button" class="contacto-cta" data-tf-open>
+        Completá el formulario <span class="arrow" aria-hidden="true">→</span>
+      </button>
+      <p class="contacto-cta-hint">Toma 30 segundos · sin compromiso · 100% online</p>
+    </div>
     <p class="contacto-alt">¿Querés contarnos más sobre tu proyecto? <button type="button" class="tf-trigger" data-tf-open>Completá el diagnóstico completo →</button></p>
   </div>
 </section>
