@@ -7,12 +7,19 @@
   <meta name="description" content="Cursos de IA individuales a tu medida: creá sitios web, productos digitales o profesionalizá tu web. Clases en vivo, 100% a distancia. Sin conocimientos previos. Asesoría gratuita de 30 min.">
   <!-- DOMINIO PROVISORIO (Netlify): al tener el dominio definitivo, reemplazar tourmaline-meringue-0d8637.netlify.app en este head y en robots.txt/sitemap.xml -->
   <link rel="canonical" href="https://tourmaline-meringue-0d8637.netlify.app/">
+  <!-- hreflang: versiones por idioma (autoreferencial + recíproco + x-default) -->
+  <link rel="alternate" hreflang="es" href="https://tourmaline-meringue-0d8637.netlify.app/">
+  <link rel="alternate" hreflang="en" href="https://tourmaline-meringue-0d8637.netlify.app/en/">
+  <link rel="alternate" hreflang="pt-BR" href="https://tourmaline-meringue-0d8637.netlify.app/pt/">
+  <link rel="alternate" hreflang="x-default" href="https://tourmaline-meringue-0d8637.netlify.app/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ModuLearn 360">
   <meta property="og:title" content="ModuLearn 360 — Cursos de IA para Emprendedores">
   <meta property="og:description" content="Cursos de IA individuales a tu medida: creá sitios web, productos digitales o profesionalizá tu web. Clases en vivo, 100% a distancia. Sin conocimientos previos.">
   <meta property="og:url" content="https://tourmaline-meringue-0d8637.netlify.app/">
   <meta property="og:locale" content="es_AR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
   <meta property="og:image" content="https://tourmaline-meringue-0d8637.netlify.app/images/og-image.jpg">
   <meta name="twitter:image" content="https://tourmaline-meringue-0d8637.netlify.app/images/og-image.jpg">
   <meta name="twitter:card" content="summary">
@@ -107,6 +114,14 @@
     transition: background 0.2s; text-decoration: none;
   }
   .nav-cta:hover { background: var(--accent-dark) !important; }
+
+  /* Selector de idioma */
+  .lang-switch { display: inline-flex; gap: 4px; align-items: center; margin-left: 12px; padding-left: 14px; border-left: 1px solid var(--line); }
+  .lang-switch .lang { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.5px; color: var(--text-light); text-decoration: none; padding: 4px 7px; border-radius: 4px; transition: color 0.2s, background 0.2s; }
+  .lang-switch .lang:hover { color: var(--accent); background: rgba(200,101,58,0.08); }
+  .lang-switch .lang.active { color: var(--accent); }
+  .lang-switch .lang.active::after { left: 0; }
+  .lang-switch .lang::after { display: none; }
 
   /* SECTION SHARED */
   section { padding: 100px 0; }
@@ -1028,6 +1043,7 @@ body.tf-abierto { overflow: hidden; }
     },
     {
       "@type": "Course",
+      "inLanguage": "es",
       "name": "Curso de IA para Emprendedores",
       "description": "Curso individual a tu medida: creá sitios web, productos digitales o profesionalizá tu web actual con inteligencia artificial. Sin conocimientos previos. 100% a distancia. Clases en vivo personalizadas.",
       "inLanguage": "es",
@@ -1074,6 +1090,12 @@ body.tf-abierto { overflow: hidden; }
     <a href="#faq">FAQ</a>
     <!-- <a href="#cupones">Cupones</a> (oculto por ahora) -->
     <a href="#contacto">Contacto</a>
+    <!-- Selector de idioma (junto a Contacto): links reales para SEO; persiste con localStorage -->
+    <span class="lang-switch" role="group" aria-label="Idioma / Language">
+      <a href="/" hreflang="es" lang="es" class="lang active" aria-current="page">ES</a>
+      <a href="/en/" hreflang="en" lang="en" class="lang">EN</a>
+      <a href="/pt/" hreflang="pt-BR" lang="pt-BR" class="lang">PT</a>
+    </span>
   </div>
   <button class="hamburger" aria-label="Menú">
     <span></span><span></span><span></span>
@@ -1648,6 +1670,14 @@ body.tf-abierto { overflow: hidden; }
   // Links del nav
   document.querySelectorAll('.nav-links a').forEach(el => {
     el.addEventListener('click', () => track('click_nav', { destino: el.getAttribute('href') }));
+  });
+
+  // Selector de idioma: persiste la elección (no reemplaza URLs propias por idioma para SEO)
+  document.querySelectorAll('.lang-switch .lang').forEach(a => {
+    a.addEventListener('click', () => {
+      try { localStorage.setItem('lang', a.getAttribute('lang') || 'es'); } catch (e) {}
+      if (typeof track === 'function') track('switch_language', { to: a.getAttribute('hreflang') });
+    });
   });
 
   // Tabs del curso
