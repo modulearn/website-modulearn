@@ -1021,15 +1021,10 @@ body.tf-abierto { overflow: hidden; }
   .tf-head-label { display: none; }
 }
 
-/* ===== Opción B: NO ocultar badge Netlify; reposicionar para no pisar WhatsApp + popup ===== */
-/* badge de Netlify inyectado (nl-badge-frame): dejarlo abajo a la derecha, sin tapar nuestros controles */
-iframe#nl-badge-frame { bottom: 24px !important; right: 24px !important; left: auto !important; top: auto !important; }
-/* subir WhatsApp + popup por encima del badge */
-.wa-float { bottom: 110px !important; right: 24px !important; }
-.toasto { bottom: 110px !important; right: 92px !important; }
-/* aire extra abajo del contenido estático (complemento) */
-body { padding-bottom: 84px; }
-
+/* Subir WhatsApp + popup 8px por encima del badge que inyecta Netlify (~64px de alto, bottom:0 right:0).
+   bottom = 64 + 0 + 8 = 72px. NO ocultamos ni agregamos ningún badge; Netlify lo inyecta al deployar. */
+.wa-float { bottom: 72px !important; right: 24px !important; }
+.toasto { bottom: 72px !important; right: 92px !important; }
 </style>
 <script type="application/ld+json">
 {
